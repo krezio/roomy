@@ -47,6 +47,8 @@ public static class Loc
         return language.ToLowerInvariant() switch
         {
             "zh" or "zh-cn" or "zh-sg" or "zh-hans" => CultureInfo.GetCultureInfo("zh-Hans"),
+            // Windows reports Portuguese as the ISO code "pt"; the catalogue is Brazilian Portuguese.
+            "pt" or "pt-br" or "pt-pt" => CultureInfo.GetCultureInfo("pt-BR"),
             _ => new CultureInfo(language),
         };
     }
