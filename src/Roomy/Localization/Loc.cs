@@ -80,14 +80,15 @@ public static class Loc
 
     /// <summary>
     /// Russian needs three plural forms (1 элемент, 2 элемента, 5 элементов),
-    /// English two, Chinese one. The catalogue holds "One", "Few" and "Many";
-    /// English uses One/Many, Chinese always uses One.
+    /// English two, Chinese and Vietnamese one. The catalogue holds "One", "Few" and "Many";
+    /// English uses One/Many, Chinese and Vietnamese always use One.
     /// </summary>
     public static string Plural(long count, string oneKey, string fewKey, string manyKey)
     {
         var language = CurrentLanguage;
-        if (language.StartsWith("zh", StringComparison.OrdinalIgnoreCase))
-            return Get(oneKey); // Chinese has a single plural form
+        if (language.StartsWith("zh", StringComparison.OrdinalIgnoreCase)
+            || language.StartsWith("vi", StringComparison.OrdinalIgnoreCase))
+            return Get(oneKey); // Chinese and Vietnamese have a single plural form
         if (language == "ru")
         {
             var n = Math.Abs(count) % 100;

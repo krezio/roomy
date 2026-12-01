@@ -16,7 +16,7 @@
     <Description>Find out what's filling up your PC and free up space safely.</Description>
     <Copyright>© 2026 krezio</Copyright>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <SatelliteResourceLanguages>en;ru;zh-Hans;pt-BR</SatelliteResourceLanguages>
+    <SatelliteResourceLanguages>en;ru;zh-Hans;vi;pt-BR</SatelliteResourceLanguages>
     <!-- WPF owns DPI awareness; Windows Forms is only used for the tray icon. -->
     <NoWarn>$(NoWarn);SYSLIB1054;CA1416;WFO0003</NoWarn>
     <!-- .NET marks apps CET-compatible by default. On Windows 10 builds without the matching update

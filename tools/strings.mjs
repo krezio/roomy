@@ -19,6 +19,7 @@ const catalogues = [
   { file: 'Strings.ru.resx', culture: 'ru', field: 'ru' },
   { file: 'Strings.zh-Hans.resx', culture: 'zh-Hans', field: 'zh-Hans' },
   { file: 'Strings.pt-BR.resx', culture: 'pt-BR', field: 'pt-BR' },
+  { file: 'Strings.vi.resx', culture: 'vi', field: 'vi' },
 ];
 
 // English is required. A missing translation falls back to English (the app does the same at
