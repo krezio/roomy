@@ -679,6 +679,9 @@ public static class S
     /// <summary>You picked {0} {1} from your Downloads ({2}). </summary>
     public static string PickedFromDownloads => Loc.Get("PickedFromDownloads");
 
+    /// <summary>You picked {0} {1} to delete ({2}). </summary>
+    public static string PickedToDelete => Loc.Get("PickedToDelete");
+
     /// <summary>Move these to the Recycle Bin?</summary>
     public static string MoveToBinTitle => Loc.Get("MoveToBinTitle");
 

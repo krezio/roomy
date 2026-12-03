@@ -676,6 +676,9 @@
   <data name="PickedFromDownloads" xml:space="preserve">
     <value>Вы выбрали в «Загрузках» {0} {1} ({2}). </value>
   </data>
+  <data name="PickedToDelete" xml:space="preserve">
+    <value>Вы выбрали {0} {1} для удаления ({2}). </value>
+  </data>
   <data name="MoveToBinTitle" xml:space="preserve">
     <value>Переместить это в корзину?</value>
   </data>

@@ -676,6 +676,9 @@
   <data name="PickedFromDownloads" xml:space="preserve">
     <value>你从「下载」中选择了 {0} {1}（{2}）。 </value>
   </data>
+  <data name="PickedToDelete" xml:space="preserve">
+    <value>你选择了要删除的 {0} {1}（{2}）。 </value>
+  </data>
   <data name="MoveToBinTitle" xml:space="preserve">
     <value>将这些文件移入回收站？</value>
   </data>

@@ -676,6 +676,9 @@
   <data name="PickedFromDownloads" xml:space="preserve">
     <value>You picked {0} {1} from your Downloads ({2}). </value>
   </data>
+  <data name="PickedToDelete" xml:space="preserve">
+    <value>You picked {0} {1} to delete ({2}). </value>
+  </data>
   <data name="MoveToBinTitle" xml:space="preserve">
     <value>Move these to the Recycle Bin?</value>
   </data>

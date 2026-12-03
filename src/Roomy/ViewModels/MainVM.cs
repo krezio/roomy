@@ -266,10 +266,12 @@ public sealed class MainVM : ObservableObject
 
         // Read fresh so the choice also applies after "Restart as admin".
         var recycle = !IsDemo && new PreferencesStore(PreferencesStore.DefaultPath).Load().RecycleDownloads;
-        var review = jobs.Where(j => j.Category.Safety == Safety.Review).SelectMany(j => j.Items).ToList();
+        var reviewJobs = jobs.Where(j => j.Category.Safety == Safety.Review).ToList();
+        var review = reviewJobs.SelectMany(j => j.Items).ToList();
         if (review.Count > 0)
         {
-            var picked = Loc.Format("PickedFromDownloads", review.Count, Loc.Files(review.Count), Format.Bytes(review.Sum(i => i.Size)));
+            var key = Cleaner.ReviewIsDownloadsOnly(reviewJobs) ? "PickedFromDownloads" : "PickedToDelete";
+            var picked = Loc.Format(key, review.Count, Loc.Files(review.Count), Format.Bytes(review.Sum(i => i.Size)));
             var ok = recycle
                 ? await ConfirmAsync(S.MoveToBinTitle, picked + S.MoveToBinWarning, S.MoveToBin)
                 : await ConfirmAsync(S.DeleteTheseForGood, picked + S.DeleteWarning, S.DeletePermanently);

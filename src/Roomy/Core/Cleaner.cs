@@ -8,6 +8,14 @@ public sealed record CleanResult(long Freed, long Skipped, int Files, long Recyc
 
 public static class Cleaner
 {
+    /// <summary>
+    /// True when every "your call" job on offer is a Downloads pick (installers, big downloads).
+    /// The confirm dialog names "your Downloads" by default; once Leftovers (AppData, not
+    /// Downloads) joins the mix, that wording would be wrong, so callers need a plainer message instead.
+    /// </summary>
+    public static bool ReviewIsDownloadsOnly(IEnumerable<CleanJob> reviewJobs) =>
+        reviewJobs.All(j => j.Category.Id is "installers" or "downloads");
+
     /// <param name="recycleReview">Send "your call" files (Downloads) to the Recycle Bin instead of deleting them.</param>
     public static CleanResult Run(IReadOnlyList<CleanJob> jobs, IProgress<(double Fraction, string Step)>? progress,
         bool recycleReview = false, CancellationToken ct = default)

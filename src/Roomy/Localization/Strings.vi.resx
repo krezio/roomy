@@ -676,6 +676,9 @@
   <data name="PickedFromDownloads" xml:space="preserve">
     <value>Bạn đã chọn {0} {1} từ Downloads ({2}). </value>
   </data>
+  <data name="PickedToDelete" xml:space="preserve">
+    <value>Bạn đã chọn {0} {1} để xóa ({2}). </value>
+  </data>
   <data name="MoveToBinTitle" xml:space="preserve">
     <value>Chuyển các mục này vào Thùng rác?</value>
   </data>

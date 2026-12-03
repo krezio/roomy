@@ -676,6 +676,9 @@
   <data name="PickedFromDownloads" xml:space="preserve">
     <value>Você escolheu {0} {1} da sua pasta Downloads ({2}). </value>
   </data>
+  <data name="PickedToDelete" xml:space="preserve">
+    <value>Você escolheu {0} {1} para apagar ({2}). </value>
+  </data>
   <data name="MoveToBinTitle" xml:space="preserve">
     <value>Mover para a Lixeira?</value>
   </data>

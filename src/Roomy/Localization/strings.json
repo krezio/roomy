@@ -1793,6 +1793,14 @@
       "pt-BR": "Você escolheu {0} {1} da sua pasta Downloads ({2}). "
     },
     {
+      "key": "PickedToDelete",
+      "en": "You picked {0} {1} to delete ({2}). ",
+      "ru": "Вы выбрали {0} {1} для удаления ({2}). ",
+      "zh-Hans": "你选择了要删除的 {0} {1}（{2}）。 ",
+      "vi": "Bạn đã chọn {0} {1} để xóa ({2}). ",
+      "pt-BR": "Você escolheu {0} {1} para apagar ({2}). "
+    },
+    {
       "key": "MoveToBinTitle",
       "en": "Move these to the Recycle Bin?",
       "ru": "Переместить это в корзину?",

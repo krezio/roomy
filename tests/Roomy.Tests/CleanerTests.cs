@@ -38,3 +38,36 @@ public sealed class CleanerTests : IDisposable
         try { Directory.Delete(_root, recursive: true); } catch { }
     }
 }
+
+/// <summary>
+/// The confirm dialog says "from your Downloads" by default. That stays true only while every
+/// "your call" pick really is a Downloads item (installers, big downloads) - Leftovers lives in
+/// AppData, so once it joins the mix the wording must switch to something that doesn't name a place.
+/// </summary>
+public sealed class ReviewWordingTests
+{
+    static CleanJob Job(string categoryId) =>
+        new(new CleanupCategory { Id = categoryId, Title = categoryId, Description = "", Glyph = "", Safety = Safety.Review }, []);
+
+    [Fact]
+    public void DownloadsAndInstallersAloneKeepTheDownloadsWording()
+    {
+        Assert.True(Cleaner.ReviewIsDownloadsOnly([Job("downloads")]));
+        Assert.True(Cleaner.ReviewIsDownloadsOnly([Job("installers")]));
+        Assert.True(Cleaner.ReviewIsDownloadsOnly([Job("downloads"), Job("installers")]));
+    }
+
+    [Fact]
+    public void LeftoversInTheMixDropsTheDownloadsWording()
+    {
+        Assert.False(Cleaner.ReviewIsDownloadsOnly([Job("leftovers")]));
+        Assert.False(Cleaner.ReviewIsDownloadsOnly([Job("downloads"), Job("leftovers")]));
+    }
+
+    [Fact]
+    public void NoReviewJobsCountsAsDownloadsOnly()
+    {
+        // Vacuously true; MainVM only asks this question when review.Count > 0, so it never shows.
+        Assert.True(Cleaner.ReviewIsDownloadsOnly([]));
+    }
+}
