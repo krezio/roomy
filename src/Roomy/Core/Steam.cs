@@ -66,11 +66,13 @@ public static class Steam
                     var id = V("appid");
                     var name = V("name");
                     var dir = V("installdir");
-                    var lastPlayed = V("LastPlayed");
-                    // No LastPlayed means we can't tell, so we don't guess.
-                    if (id is null || name is null || dir is null || lastPlayed is null || id == RedistributablesAppId) continue;
+                    if (id is null || name is null || dir is null || id == RedistributablesAppId) continue;
 
                     long.TryParse(V("SizeOnDisk"), out var size);
+                    // Steam only writes LastPlayed after the first launch, so a game that was
+                    // installed but never opened has no key at all, not a zero. Either way, and
+                    // whether the value fails to parse, there is nothing to show but "never played".
+                    var lastPlayed = V("LastPlayed");
                     DateTime? lp = long.TryParse(lastPlayed, out var t) && t > 0
                         ? DateTimeOffset.FromUnixTimeSeconds(t).LocalDateTime
                         : null;
