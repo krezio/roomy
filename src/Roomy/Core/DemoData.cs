@@ -71,10 +71,10 @@ public static class DemoData
                 A("SteamSetup.exe", Mb(2.3), "Downloaded a year ago", true);
                 break;
             case "downloads":
-                A("Windows11_InsiderPreview.iso", Gb(6.12), "Untouched for 8 months", true);
-                A("Recording 2026-03-14.mkv", Gb(3.24), "Untouched for 7 months", true);
-                A("final-edit-v3-export.mp4", Gb(2.41), "Untouched for 2 months", true);
-                A("dataset-full.zip", Gb(1.83), "Untouched for 5 months", true);
+                A("Windows11_InsiderPreview.iso", Gb(6.12), "Last used 8 months ago", true);
+                A("Recording 2026-03-14.mkv", Gb(3.24), "Last used 7 months ago", true);
+                A("final-edit-v3-export.mp4", Gb(2.41), "Last used 2 months ago", true);
+                A("dataset-full.zip", Gb(1.83), "Last used 5 months ago", true);
                 break;
             case "games":
                 c.Items.Add(new CleanupItem { Name = "Iron Frontier", Paths = [@"D:\Steam\steamapps\common\Iron Frontier"], Size = Gb(118.6), AppId = "0", Detail = "Last played a year ago" });
@@ -86,9 +86,9 @@ public static class DemoData
                 A("Windows.old", Gb(21.4), "");
                 break;
             case "leftovers":
-                c.Items.Add(new CleanupItem { Name = "OldPhotoEditor", Paths = [@"C:\Users\you\AppData\Roaming\OldPhotoEditor"], Size = Gb(1.4), WholeFolder = true, Detail = "In Roaming · untouched for 8 months" });
-                c.Items.Add(new CleanupItem { Name = "TrialVideoTool", Paths = [@"C:\Users\you\AppData\Local\TrialVideoTool"], Size = Mb(612), WholeFolder = true, Detail = "In Local · untouched for a year" });
-                c.Items.Add(new CleanupItem { Name = "GameLauncherX", Paths = [@"C:\Users\you\AppData\Local\GameLauncherX"], Size = Mb(208), WholeFolder = true, Detail = "In Local · untouched for 5 months" });
+                c.Items.Add(new CleanupItem { Name = "OldPhotoEditor", Paths = [@"C:\Users\you\AppData\Roaming\OldPhotoEditor"], Size = Gb(1.4), WholeFolder = true, Detail = "In Roaming · last changed 8 months ago" });
+                c.Items.Add(new CleanupItem { Name = "TrialVideoTool", Paths = [@"C:\Users\you\AppData\Local\TrialVideoTool"], Size = Mb(612), WholeFolder = true, Detail = "In Local · last changed a year ago" });
+                c.Items.Add(new CleanupItem { Name = "GameLauncherX", Paths = [@"C:\Users\you\AppData\Local\GameLauncherX"], Size = Mb(208), WholeFolder = true, Detail = "In Local · last changed 5 months ago" });
                 break;
             case "hibernation":
                 A("hiberfil.sys", Gb(12.7), "");

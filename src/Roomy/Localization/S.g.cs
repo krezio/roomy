@@ -442,7 +442,7 @@ public static class S
     /// <summary>Downloaded {0}</summary>
     public static string DownloadedAgo => Loc.Get("DownloadedAgo");
 
-    /// <summary>Untouched for {0}</summary>
+    /// <summary>Last used {0}</summary>
     public static string UntouchedFor => Loc.Get("UntouchedFor");
 
     /// <summary>Last played {0}</summary>
@@ -742,7 +742,7 @@ public static class S
     /// <summary>Folders in AppData that don't match anything installed and haven't changed in 3+ months. Check each one: some apps leave saves or settings behind on purpose.</summary>
     public static string CatLeftoversDesc => Loc.Get("CatLeftoversDesc");
 
-    /// <summary>In {0} · untouched for {1}</summary>
+    /// <summary>In {0} · last changed {1}</summary>
     public static string LeftoverDetail => Loc.Get("LeftoverDetail");
 
     /// <summary>Copy path</summary>

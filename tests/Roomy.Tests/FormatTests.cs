@@ -54,6 +54,16 @@ public sealed class FormatTests : IDisposable
         Assert.Equal(Loc.Format("AgoYears", 2), Format.Ago(now - TimeSpan.FromDays(800)));
     }
 
+    [Fact]
+    public void AgeDetailsReadAsOneSentence()
+    {
+        // Format.Ago already ends in "ago", so the templates it is dropped into must not say "for" first.
+        var now = DateTime.Now;
+        Assert.Equal("Last used 8 months ago", Loc.Format("UntouchedFor", Format.Ago(now - TimeSpan.FromDays(250))));
+        Assert.Equal("In Roaming · last changed a year ago",
+            Loc.Format("LeftoverDetail", "Roaming", Format.Ago(now - TimeSpan.FromDays(400))));
+    }
+
     public void Dispose()
     {
         CultureInfo.CurrentCulture = _previousCulture;
