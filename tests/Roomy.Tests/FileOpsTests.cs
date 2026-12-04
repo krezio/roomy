@@ -53,6 +53,53 @@ public sealed class FileOpsTests : IDisposable
         Assert.Equal(0, freshFiles);
     }
 
+    [Fact]
+    public void DeleteHonorsTheMinimumAgeInsideFolders()
+    {
+        if (!OperatingSystem.IsWindows()) return;
+
+        var dir = Path.Combine(_root, "mixed");
+        Directory.CreateDirectory(Path.Combine(dir, "gone-sub"));   // ends up empty
+        Directory.CreateDirectory(Path.Combine(dir, "kept-sub"));   // still holds a fresh file
+        var old = Path.Combine(dir, "old.bin");
+        var fresh = Path.Combine(dir, "fresh.bin");
+        var kept = Path.Combine(dir, "kept-sub", "fresh2.bin");
+        File.WriteAllBytes(old, new byte[1024]);
+        File.WriteAllBytes(fresh, new byte[2048]);
+        File.WriteAllBytes(kept, new byte[512]);
+        File.SetLastWriteTimeUtc(old, DateTime.UtcNow - TimeSpan.FromDays(2));
+
+        var r = FileOps.Delete(dir, TimeSpan.FromDays(1));
+
+        Assert.Equal((1024L, 1), (r.Freed, r.Files));
+        Assert.False(File.Exists(old));
+        Assert.True(File.Exists(fresh), "a fresh file must survive the cleanup");
+        Assert.True(File.Exists(kept), "a folder still holding fresh files must not be tidied away");
+        Assert.False(Directory.Exists(Path.Combine(dir, "gone-sub")), "empty subfolders are tidied up");
+        Assert.True(Directory.Exists(dir), "the folder itself always stays");
+    }
+
+    [Fact]
+    public void DeleteHonorsTheMinimumAgeForASingleFile()
+    {
+        if (!OperatingSystem.IsWindows()) return;
+
+        Directory.CreateDirectory(_root);
+        var oldFile = Path.Combine(_root, "old-setup.exe");
+        var freshFile = Path.Combine(_root, "new-setup.exe");
+        File.WriteAllBytes(oldFile, new byte[1024]);
+        File.WriteAllBytes(freshFile, new byte[2048]);
+        File.SetLastWriteTimeUtc(oldFile, DateTime.UtcNow - TimeSpan.FromDays(30));
+
+        var gone = FileOps.Delete(oldFile, TimeSpan.FromDays(7));
+        Assert.Equal((1024L, 1, 0), (gone.Freed, gone.Files, gone.Failed));
+        Assert.False(File.Exists(oldFile));
+
+        var kept = FileOps.Delete(freshFile, TimeSpan.FromDays(7));
+        Assert.Equal((0L, 0, 0), (kept.Freed, kept.Files, kept.Failed));
+        Assert.True(File.Exists(freshFile), "a fresh file must not be deleted");
+    }
+
     public void Dispose()
     {
         try { Directory.Delete(_root, recursive: true); } catch { }

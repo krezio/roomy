@@ -71,3 +71,73 @@ public sealed class ReviewWordingTests
         Assert.True(Cleaner.ReviewIsDownloadsOnly([]));
     }
 }
+
+/// <summary>
+/// Cleaner.Run reports Freed / Skipped / Files, and the Done screen turns Skipped into the
+/// "in use, skipped" note. These pin the accounting against plain temp files: a file held open
+/// with no sharing must stay on disk and its bytes must land in Skipped, not Freed, while
+/// everything else around it is cleaned normally.
+/// </summary>
+public sealed class CleanerAccountingTests : IDisposable
+{
+    readonly string _root = Path.Combine(Path.GetTempPath(), "RoomyTests", Guid.NewGuid().ToString("N"));
+
+    /// <summary>Cleaner.Run calls Report synchronously, so a plain list sees the real sequence.</summary>
+    sealed class CollectingProgress : IProgress<(double Fraction, string Step)>
+    {
+        public List<(double Fraction, string Step)> Seen = [];
+        public void Report((double Fraction, string Step) value) => Seen.Add(value);
+    }
+
+    [Fact]
+    public void BytesSkippedAreCountedWhenAFileIsInUse()
+    {
+        if (!OperatingSystem.IsWindows()) return;
+
+        var dir = Path.Combine(_root, "cache");
+        Directory.CreateDirectory(dir);
+        var locked = Path.Combine(dir, "locked.bin");
+        var gone = Path.Combine(dir, "gone.bin");
+        File.WriteAllBytes(locked, new byte[4096]);
+        File.WriteAllBytes(gone, new byte[1024]);
+
+        var category = new CleanupCategory { Id = "apps", Title = "Caches", Description = "", Glyph = "" };
+        category.Items.Add(new CleanupItem { Name = "locked", Paths = [locked], Size = 4096 });
+        category.Items.Add(new CleanupItem { Name = "gone", Paths = [gone], Size = 1024 });
+
+        var progress = new CollectingProgress();
+        using var held = File.Open(locked, FileMode.Open, FileAccess.Read, FileShare.None);
+        var r = Cleaner.Run([new CleanJob(category, category.Items)], progress);
+
+        Assert.Equal((1024L, 4096L, 1), (r.Freed, r.Skipped, r.Files));
+        Assert.True(File.Exists(locked), "a file held open must survive the cleanup");
+        Assert.False(File.Exists(gone));
+        Assert.All(progress.Seen, p => Assert.True(p.Fraction is >= 0 and <= 1));
+        Assert.Equal(1, progress.Seen.Last().Fraction); // the run always ends at 100%
+    }
+
+    [Fact]
+    public void WholeLeftoverFoldersGoAwayWithTheirContents()
+    {
+        if (!OperatingSystem.IsWindows()) return;
+
+        var dir = Path.Combine(_root, "OldApp");
+        Directory.CreateDirectory(Path.Combine(dir, "data"));
+        var file = Path.Combine(dir, "data", "old.dat");
+        File.WriteAllBytes(file, new byte[2048]);
+        File.SetLastWriteTimeUtc(file, DateTime.UtcNow - TimeSpan.FromDays(200));
+
+        var category = new CleanupCategory { Id = "leftovers", Title = "Leftovers", Description = "", Glyph = "", Safety = Safety.Review };
+        category.Items.Add(new CleanupItem { Name = "OldApp", Paths = [dir], Size = 2048, WholeFolder = true });
+
+        var r = Cleaner.Run([new CleanJob(category, category.Items)], null);
+
+        Assert.Equal((2048L, 0L, 1), (r.Freed, r.Skipped, r.Files));
+        Assert.False(Directory.Exists(dir), "the leftover folder itself goes away once it is empty");
+    }
+
+    public void Dispose()
+    {
+        try { Directory.Delete(_root, recursive: true); } catch { }
+    }
+}
