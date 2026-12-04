@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.8
 
 - **Vietnamese and Brazilian Portuguese.** Roomy now speaks Tiếng Việt and Português (Brasil), following your Windows language. Thanks to [@tienoho](https://github.com/tienoho) ([#17](https://github.com/krezio/roomy/pull/17)) and [@pedros-max](https://github.com/pedros-max) ([#18](https://github.com/krezio/roomy/pull/18)).
 - **Know when there's a new version.** When Roomy opens, it asks GitHub for the latest version number and shows a link on the home screen if there's a newer one. Nothing is downloaded or installed and nothing about your PC is sent. Turn it off in Settings. The Microsoft Store version doesn't check, since the Store updates it.

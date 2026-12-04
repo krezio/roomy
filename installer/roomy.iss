@@ -1,6 +1,6 @@
 ; Roomy installer (Inno Setup 6). Per-user install, no admin prompt.
 #ifndef AppVersion
-  #define AppVersion "0.1.7"
+  #define AppVersion "0.1.8"
 #endif
 
 [Setup]
