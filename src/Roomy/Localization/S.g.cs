@@ -777,4 +777,16 @@ public static class S
 
     /// <summary>Largest files</summary>
     public static string ReportFiles => Loc.Get("ReportFiles");
+
+    /// <summary>Roomy has freed {0} on this PC so far.</summary>
+    public static string LifetimeFreed => Loc.Get("LifetimeFreed");
+
+    /// <summary>Roomy {0} is out. Get the new version</summary>
+    public static string UpdateAvailable => Loc.Get("UpdateAvailable");
+
+    /// <summary>Tell me when there's a new version</summary>
+    public static string CheckForUpdates => Loc.Get("CheckForUpdates");
+
+    /// <summary>When Roomy opens, it asks GitHub for the latest version number. Nothing is downloaded or installed, and nothing about your PC is sent.</summary>
+    public static string CheckForUpdatesHint => Loc.Get("CheckForUpdatesHint");
 }

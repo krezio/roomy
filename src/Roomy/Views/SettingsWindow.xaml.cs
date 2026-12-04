@@ -27,6 +27,8 @@ public partial class SettingsWindow : Window
         LowSpaceCheck.IsChecked = p.LowSpaceAlerts;
         WeeklyCheck.IsChecked = p.WeeklyChecks;
         RecycleCheck.IsChecked = p.RecycleDownloads;
+        UpdatesCheck.IsChecked = p.CheckForUpdates;
+        if (StartupRegistration.IsPackaged) UpdatesCard.Visibility = Visibility.Collapsed;
         if (!desktop.IsDemo && !Hibernation.IsOn) HibernationCard.Visibility = Visibility.Visible;
         ThresholdBox.Text = p.LowSpaceGB.ToString(CultureInfo.InvariantCulture);
         IntervalBox.SelectedValue = p.CheckEveryMinutes.ToString(CultureInfo.InvariantCulture);
@@ -132,6 +134,7 @@ public partial class SettingsWindow : Window
                 LowSpaceAlerts = LowSpaceCheck.IsChecked == true,
                 WeeklyChecks = WeeklyCheck.IsChecked == true,
                 RecycleDownloads = RecycleCheck.IsChecked == true,
+                CheckForUpdates = UpdatesCheck.IsChecked == true,
                 LowSpaceGB = threshold,
                 CheckEveryMinutes = IntervalBox.SelectedValue as string == "60" ? 60 : 30,
                 SnoozedUntil = _pauseChanged ? _snoozedUntil : current.SnoozedUntil,

@@ -775,4 +775,16 @@
   <data name="ReportFiles" xml:space="preserve">
     <value>Самые крупные файлы</value>
   </data>
+  <data name="LifetimeFreed" xml:space="preserve">
+    <value>Roomy уже освободил на этом ПК {0}.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Вышел Roomy {0}. Скачать новую версию</value>
+  </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Сообщать о новой версии</value>
+  </data>
+  <data name="CheckForUpdatesHint" xml:space="preserve">
+    <value>При запуске Roomy узнаёт у GitHub номер последней версии. Ничего не скачивается и не устанавливается, данные о вашем ПК не отправляются.</value>
+  </data>
 </root>

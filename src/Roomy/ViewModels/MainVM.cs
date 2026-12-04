@@ -27,7 +27,41 @@ public sealed class MainVM : ObservableObject
         ConfirmYesCommand = new RelayCommand(() => CloseConfirm(true));
         ConfirmNoCommand = new RelayCommand(() => CloseConfirm(false));
         SpaceMap = new SpaceMapVM(this);
+        OpenUpdateCommand = new RelayCommand(() => Shell.Open(UpdateCheck.ReleasesPage));
+        _lifetimeFreed = demo ? 84_200_000_000 : new LifetimeStats(LifetimeStats.DefaultPath).Freed;
         RefreshDrives();
+    }
+
+    // ---------- all-time total and new-version notice ----------
+
+    long _lifetimeFreed;
+    public bool HasLifetimeFreed => _lifetimeFreed >= 1L << 20;
+    public string LifetimeFreedText => Loc.Format("LifetimeFreed", Format.Bytes(_lifetimeFreed));
+
+    void AddToLifetime(long bytes)
+    {
+        if (bytes <= 0) return;
+        _lifetimeFreed = IsDemo ? _lifetimeFreed + bytes : new LifetimeStats(LifetimeStats.DefaultPath).Add(bytes);
+        Raise(nameof(HasLifetimeFreed));
+        Raise(nameof(LifetimeFreedText));
+    }
+
+    string? _newVersion;
+    public bool HasUpdate => _newVersion != null;
+    public string UpdateText => Loc.Format("UpdateAvailable", _newVersion ?? "");
+    public RelayCommand OpenUpdateCommand { get; }
+
+    /// <summary>One check per launch. Skipped in demo mode, when turned off, and for the Store version.</summary>
+    public async Task CheckForUpdatesAsync(bool enabled, bool packaged)
+    {
+        if (IsDemo || !enabled || packaged) return;
+        var current = typeof(MainVM).Assembly.GetName().Version;
+        if (current is null) return;
+        var newer = await UpdateCheck.NewerVersionAsync(current);
+        if (newer is null) return;
+        _newVersion = newer.ToString(3);
+        Raise(nameof(HasUpdate));
+        Raise(nameof(UpdateText));
     }
 
     public bool IsDemo { get; }
@@ -307,6 +341,7 @@ public sealed class MainVM : ObservableObject
             }
 
             Freed = r.Freed;
+            AddToLifetime(r.Freed);
             Skipped = r.Skipped;
             Recycled = r.Recycled;
             RefreshDrives();
@@ -366,6 +401,7 @@ public sealed class MainVM : ObservableObject
             Raise(nameof(ReviewSummary));
             Raise(nameof(NothingFound));
             Recalc();
+            AddToLifetime(size);
             ShowToast(Loc.Format("HibernationOff", Format.Bytes(size)));
         }
         finally { _busy = false; }

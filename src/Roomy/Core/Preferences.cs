@@ -12,6 +12,8 @@ public sealed record Preferences
     public int CheckEveryMinutes { get; init; } = 30;
     /// <summary>Send cleaned files from Downloads to the Recycle Bin instead of deleting them.</summary>
     public bool RecycleDownloads { get; init; }
+    /// <summary>Check GitHub for a newer version on launch. The Microsoft Store version never checks; the Store updates it.</summary>
+    public bool CheckForUpdates { get; init; } = true;
     public DateTimeOffset? SnoozedUntil { get; init; }
     public DateTimeOffset? LastNotification { get; init; }
     public DateTimeOffset? LastWeeklyCheck { get; init; }

@@ -3,6 +3,13 @@
 ## Unreleased
 
 - **Vietnamese and Brazilian Portuguese.** Roomy now speaks Tiếng Việt and Português (Brasil), following your Windows language. Thanks to [@tienoho](https://github.com/tienoho) ([#17](https://github.com/krezio/roomy/pull/17)) and [@pedros-max](https://github.com/pedros-max) ([#18](https://github.com/krezio/roomy/pull/18)).
+- **Know when there's a new version.** When Roomy opens, it asks GitHub for the latest version number and shows a link on the home screen if there's a newer one. Nothing is downloaded or installed and nothing about your PC is sent. Turn it off in Settings. The Microsoft Store version doesn't check, since the Store updates it.
+- **All-time total.** The home screen shows how much space Roomy has freed on your PC so far.
+- **Fixed: Steam games you've never launched were missing from Unplayed games.** They now show up as *Never played*. Thanks to [@bluzername](https://github.com/bluzername) ([#20](https://github.com/krezio/roomy/pull/20)).
+- **Fixed: the delete confirmation said "from your Downloads"** even when you'd picked something else, like leftovers. Thanks to [@bluzername](https://github.com/bluzername) ([#21](https://github.com/krezio/roomy/pull/21)).
+- **Fixed: "Untouched for 8 months ago".** Downloads now say *Last used 8 months ago* and leftovers *last changed 3 months ago*, in English and Russian. Thanks to [@adgjmptw2](https://github.com/adgjmptw2) ([#25](https://github.com/krezio/roomy/pull/25)).
+- More tests for the delete engine and cleanup totals. Thanks to [@Abolfazlrwm](https://github.com/Abolfazlrwm) ([#22](https://github.com/krezio/roomy/pull/22)).
+
 ## 0.1.7
 
 - **Fixed: an error box when closing Roomy after a cleanup.** Cleaning temporary files could remove files that Roomy (and other single-file .NET apps) unpack into `%TEMP%\.net` and load while running. Cleanups now never touch those folders. Errors that happen while Roomy is already closing are logged without a dialog, and crash logs always use standard dates. Thanks to [@Nuermek](https://github.com/Nuermek) and [@ra5533](https://github.com/ra5533) for the reports and crash logs ([#10](https://github.com/krezio/roomy/issues/10), [#13](https://github.com/krezio/roomy/issues/13)).

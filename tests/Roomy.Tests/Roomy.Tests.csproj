@@ -29,6 +29,8 @@
     <Compile Include="../../src/Roomy/Core/Native.cs" Link="Core/Native.cs" />
     <Compile Include="../../src/Roomy/Core/Models.cs" Link="Core/Models.cs" />
     <Compile Include="../../src/Roomy/Core/Cleaner.cs" Link="Core/Cleaner.cs" />
+    <Compile Include="../../src/Roomy/Core/LifetimeStats.cs" Link="Core/LifetimeStats.cs" />
+    <Compile Include="../../src/Roomy/Core/UpdateCheck.cs" Link="Core/UpdateCheck.cs" />
     <Compile Include="../../src/Roomy/Localization/Loc.cs" Link="Localization/Loc.cs" />
     <Compile Include="../../src/Roomy/Localization/S.g.cs" Link="Localization/S.g.cs" />
     <EmbeddedResource Include="../../src/Roomy/Localization/Strings.resx" Link="Localization/Strings.resx">

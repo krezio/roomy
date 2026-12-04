@@ -159,6 +159,8 @@ public partial class App : Application
             _instance!.Listen(command => Dispatcher.BeginInvoke(() => _desktop.Handle(command)));
             if (background && !_desktop.Preferences.RunInBackground) { Shutdown(); return; }
             if (notificationLaunch) _desktop.RegisterNotificationActivation();
+            if (!background && !notificationLaunch)
+                _ = vm.CheckForUpdatesAsync(_desktop.Preferences.CheckForUpdates, StartupRegistration.IsPackaged);
         }
         if (!background && !notificationLaunch) window.Show();
 

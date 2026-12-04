@@ -775,4 +775,16 @@
   <data name="ReportFiles" xml:space="preserve">
     <value>Tệp lớn nhất</value>
   </data>
+  <data name="LifetimeFreed" xml:space="preserve">
+    <value>Roomy đã giải phóng {0} trên máy này.</value>
+  </data>
+  <data name="UpdateAvailable" xml:space="preserve">
+    <value>Đã có Roomy {0}. Tải phiên bản mới</value>
+  </data>
+  <data name="CheckForUpdates" xml:space="preserve">
+    <value>Báo cho tôi khi có phiên bản mới</value>
+  </data>
+  <data name="CheckForUpdatesHint" xml:space="preserve">
+    <value>Khi mở, Roomy hỏi GitHub số phiên bản mới nhất. Không tải hay cài đặt gì, và không gửi thông tin nào về máy của bạn.</value>
+  </data>
 </root>
