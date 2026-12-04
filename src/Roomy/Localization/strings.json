@@ -1162,7 +1162,7 @@
     },
     {
       "key": "UntouchedFor",
-      "en": "Untouched for {0}",
+      "en": "Last used {0}",
       "ru": "Без изменений {0}",
       "zh-Hans": "自 {0} 起未变过",
       "vi": "Chưa đụng tới từ {0}",
@@ -1962,7 +1962,7 @@
     },
     {
       "key": "LeftoverDetail",
-      "en": "In {0} · untouched for {1}",
+      "en": "In {0} · last changed {1}",
       "ru": "В {0} · не менялась {1}",
       "zh-Hans": "位于 {0} · {1}未改动",
       "vi": "Trong {0} · không đổi từ {1}",

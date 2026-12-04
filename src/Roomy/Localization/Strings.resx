@@ -440,7 +440,7 @@
     <value>Downloaded {0}</value>
   </data>
   <data name="UntouchedFor" xml:space="preserve">
-    <value>Untouched for {0}</value>
+    <value>Last used {0}</value>
   </data>
   <data name="LastPlayed" xml:space="preserve">
     <value>Last played {0}</value>
@@ -740,7 +740,7 @@
     <value>Folders in AppData that don't match anything installed and haven't changed in 3+ months. Check each one: some apps leave saves or settings behind on purpose.</value>
   </data>
   <data name="LeftoverDetail" xml:space="preserve">
-    <value>In {0} · untouched for {1}</value>
+    <value>In {0} · last changed {1}</value>
   </data>
   <data name="CopyPath" xml:space="preserve">
     <value>Copy path</value>
