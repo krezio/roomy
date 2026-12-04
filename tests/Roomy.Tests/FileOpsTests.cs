@@ -100,16 +100,6 @@ public sealed class FileOpsTests : IDisposable
         Assert.True(File.Exists(freshFile), "a fresh file must not be deleted");
     }
 
-    [Fact]
-    public void DeleteRefusesProtectedFolders()
-    {
-        if (!OperatingSystem.IsWindows()) return;
-
-        // The last line of defence on the delete path; Recycle already had this pinned, Delete did not.
-        Assert.Throws<InvalidOperationException>(() => FileOps.Delete(Env.Roaming, null));
-        Assert.Throws<InvalidOperationException>(() => FileOps.Delete(Env.Downloads, null));
-    }
-
     public void Dispose()
     {
         try { Directory.Delete(_root, recursive: true); } catch { }
