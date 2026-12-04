@@ -1,11 +1,11 @@
 # Localisation
 
 Every user-facing string lives in `strings.json`: one entry per key with the
-English text (`en`, required) and one field per language (`ru`, `zh-Hans`, `vi`).
+English text (`en`, required) and one field per language (`ru`, `zh-Hans`, `pt-BR`, `vi`).
 The generated files come out of it:
 
 - `S.g.cs` — typed accessors (`S.ScanMyPc`), used from code and XAML.
-- `Strings.resx`, `Strings.ru.resx`, `Strings.zh-Hans.resx`, `Strings.vi.resx` — the catalogues the app loads at runtime.
+- `Strings.resx`, `Strings.ru.resx`, `Strings.zh-Hans.resx`, `Strings.pt-BR.resx`, `Strings.vi.resx` — the catalogues the app loads at runtime.
 
 A string without a translation uses the English text, and the generator prints a
 warning listing it, so new text can land before every language catches up.
@@ -52,4 +52,4 @@ ROOMY_LANG=ru dotnet run --project src/Roomy -- --demo
 
 `Loc.Plural` implements Russian (one/few/many) and Chinese/Vietnamese (a single form);
 add a branch there for languages with other rules before shipping their
-catalogue. English falls back to one/many.
+catalogue. English and Portuguese fall back to one/many.
