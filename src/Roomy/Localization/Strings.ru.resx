@@ -440,7 +440,7 @@
     <value>Скачано {0}</value>
   </data>
   <data name="UntouchedFor" xml:space="preserve">
-    <value>Без изменений {0}</value>
+    <value>Последнее использование: {0}</value>
   </data>
   <data name="LastPlayed" xml:space="preserve">
     <value>Последний запуск: {0}</value>
@@ -740,7 +740,7 @@
     <value>Папки в AppData, которые не относятся ни к одной установленной программе и не менялись больше 3 месяцев. Проверьте каждую: некоторые программы намеренно оставляют сохранения или настройки.</value>
   </data>
   <data name="LeftoverDetail" xml:space="preserve">
-    <value>В {0} · не менялась {1}</value>
+    <value>В {0} · последнее изменение: {1}</value>
   </data>
   <data name="CopyPath" xml:space="preserve">
     <value>Копировать путь</value>

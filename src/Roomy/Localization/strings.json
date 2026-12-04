@@ -1163,7 +1163,7 @@
     {
       "key": "UntouchedFor",
       "en": "Last used {0}",
-      "ru": "Без изменений {0}",
+      "ru": "Последнее использование: {0}",
       "zh-Hans": "自 {0} 起未变过",
       "vi": "Chưa đụng tới từ {0}",
       "pt-BR": "Último uso: {0}"
@@ -1963,7 +1963,7 @@
     {
       "key": "LeftoverDetail",
       "en": "In {0} · last changed {1}",
-      "ru": "В {0} · не менялась {1}",
+      "ru": "В {0} · последнее изменение: {1}",
       "zh-Hans": "位于 {0} · {1}未改动",
       "vi": "Trong {0} · không đổi từ {1}",
       "pt-BR": "Em {0} · último uso: {1}"
