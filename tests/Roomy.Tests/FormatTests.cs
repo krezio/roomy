@@ -33,6 +33,11 @@ public sealed class FormatTests : IDisposable
         Assert.Equal("1.46 KB", Format.Bytes(1500));
         Assert.Equal("1 MB", Format.Bytes(MB));
         Assert.Equal("50 MB", Format.Bytes(50 * MB));
+        // Just under the next unit rounds up into it instead of showing "1024".
+        Assert.Equal("1023 MB", Format.Bytes(1023 * MB));
+        Assert.Equal("1 GB", Format.Bytes(1024 * MB - 1));
+        Assert.Equal("1 GB", Format.Bytes((long)(1023.6 * MB)));
+        Assert.Equal("1 MB", Format.Bytes(MB - 100));
         Assert.Equal("500 MB", Format.Bytes(500 * MB));
         Assert.Equal("1 GB", Format.Bytes(1L << 30));
         Assert.Equal("1 TB", Format.Bytes(1L << 40));

@@ -10,7 +10,8 @@ public static class Format
         if (bytes <= 0) return "0 B";
         double v = bytes;
         int i = 0;
-        while (v >= 1024 && i < Units.Length - 1) { v /= 1024; i++; }
+        // Step up at 1023.5, not 1024: anything that would round to "1024" reads as the next unit (1 GB, not 1024 MB).
+        while (v >= 1023.5 && i < Units.Length - 1) { v /= 1024; i++; }
         string n = i == 0 || v >= 100 ? v.ToString("0") : v >= 10 ? v.ToString("0.#") : v.ToString("0.##");
         return $"{n} {Units[i]}";
     }
