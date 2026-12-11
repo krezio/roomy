@@ -424,6 +424,15 @@
   <data name="FilesInFolder" xml:space="preserve">
     <value>Файлы в этой папке ({0})</value>
   </data>
+  <data name="DockerDisk" xml:space="preserve">
+    <value>Диск Docker. Управляйте им в Docker.</value>
+  </data>
+  <data name="WslDisk" xml:space="preserve">
+    <value>Диск {0} (WSL)</value>
+  </data>
+  <data name="HyperVCheckpoint" xml:space="preserve">
+    <value>Контрольная точка Hyper-V. Удаляется в диспетчере Hyper-V.</value>
+  </data>
   <data name="LockedSystemFiles" xml:space="preserve">
     <value>Заблокированные системные файлы — Roomy не может заглянуть внутрь</value>
   </data>

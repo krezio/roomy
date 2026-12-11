@@ -424,6 +424,15 @@
   <data name="FilesInFolder" xml:space="preserve">
     <value>Arquivos nesta pasta ({0})</value>
   </data>
+  <data name="DockerDisk" xml:space="preserve">
+    <value>Disco do Docker. Gerencie no Docker.</value>
+  </data>
+  <data name="WslDisk" xml:space="preserve">
+    <value>Disco {0} (WSL)</value>
+  </data>
+  <data name="HyperVCheckpoint" xml:space="preserve">
+    <value>Ponto de verificação do Hyper-V. Remova no Gerenciador do Hyper-V.</value>
+  </data>
   <data name="LockedSystemFiles" xml:space="preserve">
     <value>Arquivos do sistema bloqueados que o Roomy não consegue abrir</value>
   </data>

@@ -424,6 +424,15 @@
   <data name="FilesInFolder" xml:space="preserve">
     <value>Tệp trong thư mục này ({0})</value>
   </data>
+  <data name="DockerDisk" xml:space="preserve">
+    <value>Đĩa của Docker. Quản lý trong Docker.</value>
+  </data>
+  <data name="WslDisk" xml:space="preserve">
+    <value>Đĩa {0} (WSL)</value>
+  </data>
+  <data name="HyperVCheckpoint" xml:space="preserve">
+    <value>Điểm kiểm tra Hyper-V. Xóa trong Trình quản lý Hyper-V.</value>
+  </data>
   <data name="LockedSystemFiles" xml:space="preserve">
     <value>Tệp hệ thống bị khóa (không thể xem)</value>
   </data>

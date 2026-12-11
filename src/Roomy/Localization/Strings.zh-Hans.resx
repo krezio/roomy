@@ -424,6 +424,15 @@
   <data name="FilesInFolder" xml:space="preserve">
     <value>此文件夹中的文件（{0}）</value>
   </data>
+  <data name="DockerDisk" xml:space="preserve">
+    <value>Docker 的磁盘。请在 Docker 中管理。</value>
+  </data>
+  <data name="WslDisk" xml:space="preserve">
+    <value>{0}（WSL）磁盘</value>
+  </data>
+  <data name="HyperVCheckpoint" xml:space="preserve">
+    <value>Hyper-V 检查点。请在 Hyper-V 管理器中删除。</value>
+  </data>
   <data name="LockedSystemFiles" xml:space="preserve">
     <value>被锁定的系统文件，Roomy 无法查看其中的内容</value>
   </data>
