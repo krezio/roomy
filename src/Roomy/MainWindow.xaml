@@ -516,7 +516,7 @@
                                                         </Grid.ColumnDefinitions>
                                                         <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
                                                             <TextBlock Text="{Binding Name}" FontSize="13" TextTrimming="CharacterEllipsis" />
-                                                            <TextBlock Text="{Binding Folder}" FontSize="11.5" Foreground="{StaticResource FaintBrush}"
+                                                            <TextBlock Text="{Binding Hint}" FontSize="11.5" Foreground="{StaticResource FaintBrush}"
                                                                        TextTrimming="CharacterEllipsis" Margin="0,2,0,0" />
                                                         </StackPanel>
                                                         <TextBlock Grid.Column="1" Text="{Binding SizeText}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />

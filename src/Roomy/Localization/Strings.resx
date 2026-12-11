@@ -424,6 +424,15 @@
   <data name="FilesInFolder" xml:space="preserve">
     <value>Files in this folder ({0})</value>
   </data>
+  <data name="DockerDisk" xml:space="preserve">
+    <value>Docker's disk. Manage it in Docker.</value>
+  </data>
+  <data name="WslDisk" xml:space="preserve">
+    <value>{0} (WSL) disk</value>
+  </data>
+  <data name="HyperVCheckpoint" xml:space="preserve">
+    <value>Hyper-V checkpoint. Remove it in Hyper-V Manager.</value>
+  </data>
   <data name="LockedSystemFiles" xml:space="preserve">
     <value>Locked system files Roomy can't look inside</value>
   </data>

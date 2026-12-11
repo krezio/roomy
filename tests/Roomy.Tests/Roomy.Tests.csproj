@@ -22,6 +22,7 @@
     <Compile Include="../../src/Roomy/Core/LeftoverFinder.cs" Link="Core/LeftoverFinder.cs" />
     <Compile Include="../../src/Roomy/Core/SpaceReport.cs" Link="Core/SpaceReport.cs" />
     <Compile Include="../../src/Roomy/Core/SpaceScanner.cs" Link="Core/SpaceScanner.cs" />
+    <Compile Include="../../src/Roomy/Core/DiskLabel.cs" Link="Core/DiskLabel.cs" />
     <Compile Include="../../src/Roomy/Core/Format.cs" Link="Core/Format.cs" />
     <Compile Include="../../src/Roomy/Core/CrashLog.cs" Link="Core/CrashLog.cs" />
     <Compile Include="../../src/Roomy/Core/Platform.cs" Link="Core/Platform.cs" />

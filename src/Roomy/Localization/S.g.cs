@@ -427,6 +427,15 @@ public static class S
     /// <summary>Files in this folder ({0})</summary>
     public static string FilesInFolder => Loc.Get("FilesInFolder");
 
+    /// <summary>Docker's disk. Manage it in Docker.</summary>
+    public static string DockerDisk => Loc.Get("DockerDisk");
+
+    /// <summary>{0} (WSL) disk</summary>
+    public static string WslDisk => Loc.Get("WslDisk");
+
+    /// <summary>Hyper-V checkpoint. Remove it in Hyper-V Manager.</summary>
+    public static string HyperVCheckpoint => Loc.Get("HyperVCheckpoint");
+
     /// <summary>Locked system files Roomy can't look inside</summary>
     public static string LockedSystemFiles => Loc.Get("LockedSystemFiles");
 

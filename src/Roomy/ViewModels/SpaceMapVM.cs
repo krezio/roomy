@@ -270,11 +270,23 @@ public sealed record CrumbVM(string Name, bool IsFirst, ICommand Command)
     public bool ShowSeparator => !IsFirst;
 }
 
-public sealed class BigFileVM(BigFile file)
+public sealed class BigFileVM
 {
-    public BigFile Model { get; } = file;
-    public string Name { get; } = Path.GetFileName(file.FullPath);
-    public string Folder { get; } = Path.GetDirectoryName(file.FullPath) ?? "";
-    public string SizeText { get; } = Format.Bytes(file.Size);
-    public ICommand RevealCommand { get; } = new RelayCommand(() => Shell.Reveal(file.FullPath));
+    public BigFileVM(BigFile file)
+    {
+        Model = file;
+        Name = Path.GetFileName(file.FullPath);
+        Folder = Path.GetDirectoryName(file.FullPath) ?? "";
+        SizeText = Format.Bytes(file.Size);
+        // A virtual disk's folder says nothing useful; what it belongs to does.
+        Hint = DiskLabel.Describe(file.FullPath) ?? Folder;
+        RevealCommand = new RelayCommand(() => Shell.Reveal(file.FullPath));
+    }
+
+    public BigFile Model { get; }
+    public string Name { get; }
+    public string Folder { get; }
+    public string Hint { get; }
+    public string SizeText { get; }
+    public ICommand RevealCommand { get; }
 }

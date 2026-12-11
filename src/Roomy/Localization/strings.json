@@ -1121,6 +1121,30 @@
       "pt-BR": "Arquivos nesta pasta ({0})"
     },
     {
+      "key": "DockerDisk",
+      "en": "Docker's disk. Manage it in Docker.",
+      "ru": "Диск Docker. Управляйте им в Docker.",
+      "zh-Hans": "Docker 的磁盘。请在 Docker 中管理。",
+      "vi": "Đĩa của Docker. Quản lý trong Docker.",
+      "pt-BR": "Disco do Docker. Gerencie no Docker."
+    },
+    {
+      "key": "WslDisk",
+      "en": "{0} (WSL) disk",
+      "ru": "Диск {0} (WSL)",
+      "zh-Hans": "{0}（WSL）磁盘",
+      "vi": "Đĩa {0} (WSL)",
+      "pt-BR": "Disco {0} (WSL)"
+    },
+    {
+      "key": "HyperVCheckpoint",
+      "en": "Hyper-V checkpoint. Remove it in Hyper-V Manager.",
+      "ru": "Контрольная точка Hyper-V. Удаляется в диспетчере Hyper-V.",
+      "zh-Hans": "Hyper-V 检查点。请在 Hyper-V 管理器中删除。",
+      "vi": "Điểm kiểm tra Hyper-V. Xóa trong Trình quản lý Hyper-V.",
+      "pt-BR": "Ponto de verificação do Hyper-V. Remova no Gerenciador do Hyper-V."
+    },
+    {
       "key": "LockedSystemFiles",
       "en": "Locked system files Roomy can't look inside",
       "ru": "Заблокированные системные файлы — Roomy не может заглянуть внутрь",
