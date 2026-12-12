@@ -91,6 +91,11 @@ public static class FileOps
         try
         {
             var bin = Path.Combine(volumeRoot, "$Recycle.Bin");
+            // Only this user's folder. Walking every SID folder makes the number depend on what the
+            // token happens to be able to read that run, so the same bin can report differently twice
+            // in a row, and it would count other people's trash as the user's own.
+            if (System.Security.Principal.WindowsIdentity.GetCurrent().User is { } me)
+                bin = Path.Combine(bin, me.Value);
             if (!Directory.Exists(bin)) return (0, 0);
             var e = new FileSystemEnumerable<(string Name, long Len)>(bin,
                 (ref FileSystemEntry x) => (x.FileName.ToString(), x.Length), Deep())
