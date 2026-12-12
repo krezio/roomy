@@ -17,11 +17,63 @@ public static class FileOps
     };
 
     /// <summary>
-    /// ".net" folders hold the files that single-file .NET apps (Roomy itself included) unpack and load
-    /// while they run. Deleting them under a running app breaks it, so cleanup never goes inside.
+    /// Folders that hold the files a single-file .NET app (Roomy itself included) unpacks and loads while
+    /// it runs. Deleting them under a running app breaks it, so cleanup never goes inside.
+    /// Matched by where they are as well as by name: the extraction folder can be moved by
+    /// <c>DOTNET_BUNDLE_EXTRACT_BASE_DIR</c> or renamed per app, and a cache folder that merely happens
+    /// to be called ".net" is still left alone rather than risk it.
     /// </summary>
     static bool IsRuntimeCache(ref FileSystemEntry x) =>
-        x.IsDirectory && x.FileName.Equals(".net", StringComparison.OrdinalIgnoreCase);
+        x.IsDirectory && (x.FileName.Equals(".net", StringComparison.OrdinalIgnoreCase) || InsideRuntimeRoot(x.ToFullPath()));
+
+    /// <summary>Every place a single-file .NET app may unpack itself at run time.</summary>
+    static readonly string[] RuntimeRoots = BuildRuntimeRoots();
+
+    static string[] BuildRuntimeRoots()
+    {
+        var roots = new List<string>();
+        void Add(string? p)
+        {
+            if (string.IsNullOrWhiteSpace(p)) return;
+            try { roots.Add(Path.GetFullPath(p).TrimEnd('\\')); } catch { }
+        }
+        Add(Environment.GetEnvironmentVariable("DOTNET_BUNDLE_EXTRACT_BASE_DIR"));
+        Add(Path.Combine(Path.GetTempPath(), ".net"));
+        // Never clean the folder Roomy itself is running from.
+        Add(AppContext.BaseDirectory);
+        return [.. roots];
+    }
+
+    static bool InsideRuntimeRoot(string fullPath)
+    {
+        foreach (var root in RuntimeRoots)
+            if (SafeFs.IsInside(fullPath, root)) return true;
+        return false;
+    }
+
+    /// <summary>
+    /// True when <paramref name="path"/> really sits inside the per-user data folders. Whole-folder
+    /// deletions only ever come from the AppData leftover scan, so anything else is a scanner bug and
+    /// must not be acted on.
+    /// </summary>
+    public static bool IsAppData(string path)
+    {
+        string candidate;
+        try { candidate = Path.GetFullPath(path); }
+        catch { return false; }
+
+        // When the entry exists, judge the path Windows says it really points to, so a junction in
+        // the middle of it cannot smuggle a whole-folder delete outside AppData.
+        if (File.Exists(candidate) || Directory.Exists(candidate))
+        {
+            if (SafeFs.TrustedPath(candidate) is not { } real) return false;
+            candidate = real;
+        }
+
+        foreach (var root in new[] { Env.Local, Env.Roaming, Path.Combine(Path.GetDirectoryName(Env.Local) ?? Env.Local, "LocalLow") })
+            if (SafeFs.IsInside(candidate, root.TrimEnd('\\'))) return true;
+        return false;
+    }
 
     static DateTime Cutoff(TimeSpan? minAge) => minAge is { } a ? DateTime.UtcNow - a : DateTime.MaxValue;
 
@@ -36,6 +88,7 @@ public static class FileOps
         {
             // Only count what really lives at this path: nothing reached through a junction or symlink.
             if (SafeFs.TrustedPath(path) is not { } root) return (0, 0);
+            if (InsideRuntimeRoot(root)) return (0, 0);
             if (File.Exists(root))
             {
                 var fi = new FileInfo(root);
@@ -69,6 +122,7 @@ public static class FileOps
     {
         var cutoff = Cutoff(minAge);
         if (SafeFs.TrustedPath(path) is not { } root) return default;
+        if (InsideRuntimeRoot(root)) return default;
         Guard(path);
         Guard(root);
 

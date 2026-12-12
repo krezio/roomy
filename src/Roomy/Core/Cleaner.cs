@@ -68,6 +68,9 @@ public static class Cleaner
                 {
                     try
                     {
+                        // Whole-folder deletions only come from the AppData leftover scan. Anything else
+                        // means the scanner produced something it should not have, so leave it alone.
+                        if (item.WholeFolder && !FileOps.IsAppData(p)) continue;
                         if (recycle && (item.IsFile || item.WholeFolder))
                         {
                             var r = FileOps.Recycle(p, item.MinAge);
