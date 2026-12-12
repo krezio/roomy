@@ -772,6 +772,9 @@
   <data name="ReportSaved" xml:space="preserve">
     <value>Отчёт сохранён</value>
   </data>
+  <data name="ReportHasPaths" xml:space="preserve">
+    <value>The report lists full file and folder paths - check it before you share it.</value>
+  </data>
   <data name="CantSaveReport" xml:space="preserve">
     <value>Не удалось сохранить отчёт: </value>
   </data>

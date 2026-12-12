@@ -772,6 +772,9 @@
   <data name="ReportSaved" xml:space="preserve">
     <value>Relatório salvo</value>
   </data>
+  <data name="ReportHasPaths" xml:space="preserve">
+    <value>The report lists full file and folder paths - check it before you share it.</value>
+  </data>
   <data name="CantSaveReport" xml:space="preserve">
     <value>Não foi possível salvar o relatório: </value>
   </data>

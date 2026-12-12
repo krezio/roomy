@@ -55,7 +55,7 @@ public sealed class SpaceMapVM : ObservableObject
             var text = SpaceReport.Build(_root, _drive.Root, BigFiles.Select(b => b.Model), _drive.Total, _drive.Free,
                 DateTime.Now, S.ReportTitle, S.ReportFolders, S.ReportFiles);
             File.WriteAllText(dialog.FileName, text);
-            _main.ShowToast(S.ReportSaved);
+            _main.ShowToast(S.ReportSaved + " " + S.ReportHasPaths);
             Shell.Reveal(dialog.FileName);
         }
         catch (Exception ex)

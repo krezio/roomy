@@ -775,6 +775,9 @@ public static class S
     /// <summary>Report saved</summary>
     public static string ReportSaved => Loc.Get("ReportSaved");
 
+    /// <summary>The report lists full file and folder paths - check it before you share it.</summary>
+    public static string ReportHasPaths => Loc.Get("ReportHasPaths");
+
     /// <summary>Couldn't save the report: </summary>
     public static string CantSaveReport => Loc.Get("CantSaveReport");
 

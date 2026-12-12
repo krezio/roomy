@@ -80,7 +80,8 @@ public static class CrashLog
             e = e.InnerException;
         var what = e is null ? "" : $"{e.GetType().Name}: {e.Message}";
         return $"{intro}\n\n{what}\n\nDetails were saved to:\n{FilePath}\n\n" +
-               "Please open an issue at github.com/krezio/roomy/issues and attach that file. It stays on your PC unless you share it.";
+               "Please open an issue at github.com/krezio/roomy/issues and attach that file. It stays on your PC unless you share it. " +
+               "It records the command line, the Windows and .NET versions and whether Roomy was elevated, so read it over before posting.";
     }
 
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]

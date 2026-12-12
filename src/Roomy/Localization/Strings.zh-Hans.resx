@@ -772,6 +772,9 @@
   <data name="ReportSaved" xml:space="preserve">
     <value>报告已保存</value>
   </data>
+  <data name="ReportHasPaths" xml:space="preserve">
+    <value>报告里写着完整的文件和文件夹路径，分享前请先过一遍。</value>
+  </data>
   <data name="CantSaveReport" xml:space="preserve">
     <value>无法保存报告：</value>
   </data>

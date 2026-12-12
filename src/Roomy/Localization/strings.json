@@ -2049,6 +2049,11 @@
       "pt-BR": "Relatório salvo"
     },
     {
+      "key": "ReportHasPaths",
+      "en": "The report lists full file and folder paths - check it before you share it.",
+      "zh-Hans": "报告里写着完整的文件和文件夹路径，分享前请先过一遍。"
+    },
+    {
       "key": "CantSaveReport",
       "en": "Couldn't save the report: ",
       "ru": "Не удалось сохранить отчёт: ",
