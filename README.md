@@ -77,7 +77,7 @@ Preferences, reminder cooldowns and snooze times stay in `%LOCALAPPDATA%\Roomy\s
 - **Read-only scan.** Nothing is deleted until you click *Clean up*.
 - **Your folders are hard-blocked.** Documents, Desktop, Pictures, Videos, Music, Downloads (as a folder), your user folder, Windows and Program Files can never be wiped. See [`FileOps.Guard`](src/Roomy/Core/FileOps.cs).
 - **Never follows junctions or symlinks**, so a link can't point the cleaner somewhere unexpected.
-- **In-use files are skipped**, never forced.
+- **Nothing is forced.** Files Windows refuses to delete (locked, or protected) are skipped and reported. A file another app merely has open is still removed - the space comes back once that app closes it.
 - **"Your call" items start unticked** and ask for confirmation before anything is removed.
 - **No telemetry, no accounts.** The only thing Roomy ever sends is one request to GitHub when it opens, asking for the latest version number so it can tell you when there's a new one. Nothing is downloaded and nothing about your PC is sent. Turn it off in Settings; the Microsoft Store version never checks, since the Store updates it. If Roomy ever crashes, it writes the error to `%LOCALAPPDATA%\Roomy\crash.log` on your PC so you can attach it to an issue. It's never sent anywhere.
 - **Your choice of permanent or Recycle Bin.** By default, cleaned files are deleted for good, and Roomy says so before you confirm. Turn on *Send files from Downloads to the Recycle Bin* in Settings to be able to restore old installers and downloads. If a file is too big for the bin, Windows asks before deleting it.

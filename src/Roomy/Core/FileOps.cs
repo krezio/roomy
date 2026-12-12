@@ -115,8 +115,11 @@ public static class FileOps
 
     /// <summary>
     /// Deletes a file, or the contents of a folder (the folder itself stays).
-    /// Files that are in use are skipped, never forced. Nothing is reached through a junction or
-    /// symlink, wherever it sits in the path, and every delete is checked against the file's real location.
+    /// Nothing is forced: a file Windows refuses to open for deletion (an exclusive lock, a permission
+    /// problem) is skipped. A file another process merely has open is still removed from the directory,
+    /// because the delete uses POSIX semantics - the space comes back once that process closes it.
+    /// Nothing is reached through a junction or symlink, wherever it sits in the path, and every delete
+    /// is checked against the file's real location.
     /// </summary>
     public static DeleteResult Delete(string path, TimeSpan? minAge, CancellationToken ct = default)
     {
