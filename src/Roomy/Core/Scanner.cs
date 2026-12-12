@@ -128,13 +128,23 @@ public static class Scanner
     static CleanupCategory RecycleBin(ScanContext c)
     {
         var cat = Catalog.Create("recycle");
-        var (size, count) = Native.QueryRecycleBin();
-        if (size > 0)
-            cat.Items.Add(new CleanupItem
+        // One item per drive: SHEmptyRecycleBin(null, ...) empties every drive's bin at once,
+        // which is more than the user could see and pick from.
+        foreach (var di in DriveInfo.GetDrives())
+        {
+            try
             {
-                Name = S.CatRecycle, Paths = ["shell:RecycleBinFolder"], Size = size,
-                Detail = $"{count:N0} {Loc.Items(count)}",
-            });
+                if (di.DriveType != DriveType.Fixed || !di.IsReady) continue;
+                var (size, count) = Native.QueryRecycleBin(di.Name);
+                if (size <= 0) continue;
+                cat.Items.Add(new CleanupItem
+                {
+                    Name = $"{S.CatRecycle} · {di.Name.TrimEnd('\\')}", Paths = [di.Name], Size = size,
+                    Detail = $"{count:N0} {Loc.Items(count)}",
+                });
+            }
+            catch { /* an unavailable drive must not break the scan */ }
+        }
         return cat;
     }
 

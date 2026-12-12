@@ -78,12 +78,12 @@ internal static class Native
         return null;
     }
 
-    public static (long Size, long Items) QueryRecycleBin()
+    public static (long Size, long Items) QueryRecycleBin(string? root = null)
     {
         try
         {
             var info = new SHQUERYRBINFO { cbSize = Marshal.SizeOf<SHQUERYRBINFO>() };
-            return SHQueryRecycleBin(null, ref info) == 0 ? (info.i64Size, info.i64NumItems) : (0, 0);
+            return SHQueryRecycleBin(root, ref info) == 0 ? (info.i64Size, info.i64NumItems) : (0, 0);
         }
         catch { return (0, 0); }
     }

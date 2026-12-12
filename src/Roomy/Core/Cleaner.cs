@@ -37,15 +37,21 @@ public static class Cleaner
                 // Every other step honors the token before starting; emptying the bin itself
                 // (which can take a while) is one uninterruptible Windows call.
                 ct.ThrowIfCancellationRequested();
-                long size = job.Items.Sum(i => i.Size);
-                var (before, _) = Native.QueryRecycleBin();
-                Native.SHEmptyRecycleBin(IntPtr.Zero, null,
-                    Native.SHERB_NOCONFIRMATION | Native.SHERB_NOPROGRESSUI | Native.SHERB_NOSOUND);
-                var (after, _) = Native.QueryRecycleBin();
-                long got = Math.Max(0, before - after);
-                freed += got;
-                skipped += Math.Max(0, size - got);
-                done += size;
+                foreach (var item in job.Items)
+                {
+                    ct.ThrowIfCancellationRequested();
+                    // One item per drive, so emptying the bin never reaches a drive the user didn't see.
+                    var root = item.Paths.Count > 0 ? item.Paths[0] : null;
+                    var (before, _) = Native.QueryRecycleBin(root);
+                    Native.SHEmptyRecycleBin(IntPtr.Zero, root,
+                        Native.SHERB_NOCONFIRMATION | Native.SHERB_NOPROGRESSUI | Native.SHERB_NOSOUND);
+                    var (after, _) = Native.QueryRecycleBin(root);
+                    long got = Math.Max(0, before - after);
+                    freed += got;
+                    skipped += Math.Max(0, item.Size - got);
+                    done += item.Size;
+                    progress?.Report(((double)done / total, step));
+                }
                 continue;
             }
 
