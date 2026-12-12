@@ -346,7 +346,10 @@ public static class Scanner
     {
         var cat = Catalog.Create("otherdrives");
         var system = Path.GetPathRoot(Env.SystemRoot) ?? @"C:\";
-        var installerCutoff = DateTime.Now.AddDays(-7);
+        // 30 days, not the 7 the Downloads step uses: a drive root is also where portable single-file
+        // tools live, and those are not installers you meant to throw away. A month of no writes is a
+        // much stronger signal than a week.
+        var installerCutoff = DateTime.Now.AddDays(-30);
         var bigCutoff = DateTime.Now.AddDays(-30);
         const long minBig = 250L * 1024 * 1024;
 
