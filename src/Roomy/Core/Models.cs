@@ -130,6 +130,11 @@ public static class Catalog
             Id = id, Title = S.CatDownloads, Glyph = G.Download, Safety = Safety.Review,
             Description = S.CatDownloadsDesc,
         },
+        "otherdrives" => new CleanupCategory
+        {
+            Id = id, Title = S.CatOtherDrives, Glyph = G.Folder, Safety = Safety.Review,
+            Description = S.CatOtherDrivesDesc,
+        },
         "games" => new CleanupCategory
         {
             Id = id, Title = S.CatGames, Glyph = G.Game, Safety = Safety.Review,

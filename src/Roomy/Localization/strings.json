@@ -1761,6 +1761,21 @@
       "pt-BR": "Downloads grandes"
     },
     {
+      "key": "StepOtherDrives",
+      "en": "Other drives",
+      "zh-Hans": "其他磁盘"
+    },
+    {
+      "key": "CatOtherDrives",
+      "en": "Installers and big files on other drives",
+      "zh-Hans": "其他磁盘的安装包与大文件"
+    },
+    {
+      "key": "CatOtherDrivesDesc",
+      "en": "Old installers sitting at the top of your other fixed drives (D:, E: and so on), plus very large files that have not changed in months. Only the top level of each drive is looked at, not every folder.",
+      "zh-Hans": "其他固定磁盘（D:、E: 等）顶层放着的旧安装包，以及很久没变动过的超大文件。只扫描每个盘的顶层，不往子文件夹里钻。"
+    },
+    {
       "key": "StepGames",
       "en": "Unplayed games",
       "ru": "Неиспользуемые игры",

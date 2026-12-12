@@ -51,6 +51,7 @@ public static class Scanner
         new("windows", S.StepWindows, WindowsLeftovers),
         new("installers", S.CatInstallers, Installers),
         new("downloads", S.StepDownloads, BigDownloads),
+        new("otherdrives", S.StepOtherDrives, OtherDrives),
         new("games", S.StepGames, Games),
         new("winold", S.StepWinOld, WindowsOld),
         new("hibernation", S.StepHibernation, HibernationFile),
@@ -331,6 +332,67 @@ public static class Scanner
                 });
             }
             catch { }
+        }
+        return Sorted(cat);
+    }
+
+    /// <summary>
+    /// Old installers and very large stale files sitting at the top of the other fixed drives.
+    /// Only the top level is walked on purpose: a full sweep of every drive is what the space map is
+    /// for, and doing it inside the cleanup scan would make the scan take minutes on a big disk.
+    /// Results are always "your call" and never ticked by default.
+    /// </summary>
+    static CleanupCategory OtherDrives(ScanContext c)
+    {
+        var cat = Catalog.Create("otherdrives");
+        var system = Path.GetPathRoot(Env.SystemRoot) ?? @"C:\";
+        var installerCutoff = DateTime.Now.AddDays(-7);
+        var bigCutoff = DateTime.Now.AddDays(-30);
+        const long minBig = 250L * 1024 * 1024;
+
+        foreach (var di in DriveInfo.GetDrives())
+        {
+            try
+            {
+                if (di.DriveType != DriveType.Fixed || !di.IsReady) continue;
+                if (string.Equals(di.Name, system, StringComparison.OrdinalIgnoreCase)) continue;
+
+                var options = new EnumerationOptions
+                {
+                    RecurseSubdirectories = false,
+                    IgnoreInaccessible = true,
+                    AttributesToSkip = FileAttributes.ReparsePoint | FileAttributes.System,
+                };
+                foreach (var f in new DirectoryInfo(di.Name).EnumerateFiles("*", options))
+                {
+                    long size;
+                    string detail;
+                    try
+                    {
+                        size = f.Length;
+                        // Installers are judged by write/creation time on purpose: a single antivirus
+                        // or sync pass stamps LastAccessTime on every file, which would make a two-month
+                        // old setup.exe look like it was opened yesterday. Big files keep the same rule
+                        // the Downloads scan uses, because for those "is it still read" is the question.
+                        var written = Touched(f);
+                        var installer = InstallerExt.Contains(f.Extension) && written <= installerCutoff;
+                        var seen = written;
+                        if (FileOps.LastAccessUpdatesEnabled && f.LastAccessTime > seen) seen = f.LastAccessTime;
+                        var big = size >= minBig && seen <= bigCutoff;
+                        if (!installer && !big) continue;
+                        detail = Loc.Format(installer ? "DownloadedAgo" : "UntouchedFor",
+                            Format.Ago(installer ? written : seen));
+                    }
+                    catch { continue; }
+
+                    cat.Items.Add(new CleanupItem
+                    {
+                        Name = f.FullName, Paths = [f.FullName], Size = size, FileCount = 1,
+                        IsFile = true, Detail = detail,
+                    });
+                }
+            }
+            catch { /* an unavailable drive must not break the scan */ }
         }
         return Sorted(cat);
     }

@@ -664,6 +664,15 @@
   <data name="StepDownloads" xml:space="preserve">
     <value>Big downloads</value>
   </data>
+  <data name="StepOtherDrives" xml:space="preserve">
+    <value>Other drives</value>
+  </data>
+  <data name="CatOtherDrives" xml:space="preserve">
+    <value>Installers and big files on other drives</value>
+  </data>
+  <data name="CatOtherDrivesDesc" xml:space="preserve">
+    <value>Old installers sitting at the top of your other fixed drives (D:, E: and so on), plus very large files that have not changed in months. Only the top level of each drive is looked at, not every folder.</value>
+  </data>
   <data name="StepGames" xml:space="preserve">
     <value>Unplayed games</value>
   </data>

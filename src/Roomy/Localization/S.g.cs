@@ -667,6 +667,15 @@ public static class S
     /// <summary>Big downloads</summary>
     public static string StepDownloads => Loc.Get("StepDownloads");
 
+    /// <summary>Other drives</summary>
+    public static string StepOtherDrives => Loc.Get("StepOtherDrives");
+
+    /// <summary>Installers and big files on other drives</summary>
+    public static string CatOtherDrives => Loc.Get("CatOtherDrives");
+
+    /// <summary>Old installers sitting at the top of your other fixed drives (D:, E: and so on), plus very large files that have not changed in months. Only the top level of each drive is looked at, not every folder.</summary>
+    public static string CatOtherDrivesDesc => Loc.Get("CatOtherDrivesDesc");
+
     /// <summary>Unplayed games</summary>
     public static string StepGames => Loc.Get("StepGames");
 

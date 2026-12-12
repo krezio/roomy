@@ -664,6 +664,15 @@
   <data name="StepDownloads" xml:space="preserve">
     <value>大文件下载</value>
   </data>
+  <data name="StepOtherDrives" xml:space="preserve">
+    <value>其他磁盘</value>
+  </data>
+  <data name="CatOtherDrives" xml:space="preserve">
+    <value>其他磁盘的安装包与大文件</value>
+  </data>
+  <data name="CatOtherDrivesDesc" xml:space="preserve">
+    <value>其他固定磁盘（D:、E: 等）顶层放着的旧安装包，以及很久没变动过的超大文件。只扫描每个盘的顶层，不往子文件夹里钻。</value>
+  </data>
   <data name="StepGames" xml:space="preserve">
     <value>久未游玩的游戏</value>
   </data>
