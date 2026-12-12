@@ -50,7 +50,9 @@ public static class Cleaner
             }
 
             if (job.Category.Action != CleanAction.Delete) continue;
-            bool recycle = recycleReview && job.Category.Safety == Safety.Review;
+            // The preference is about Downloads; Windows leftovers are worthless once deleted and
+            // recycling them only delays the space coming back until the bin is emptied again.
+            bool recycle = recycleReview && job.Category.Safety == Safety.Review && job.Category.Id != "windows";
 
             foreach (var item in job.Items)
             {

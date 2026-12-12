@@ -117,6 +117,7 @@ public static class Catalog
         {
             Id = id, Title = S.CatWindows, Glyph = G.Update,
             Description = S.CatWindowsDesc,
+            Safety = Safety.Review,
             SelectedByDefault = true,
         },
         "installers" => new CleanupCategory
