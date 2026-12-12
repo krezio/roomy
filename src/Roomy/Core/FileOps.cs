@@ -78,6 +78,37 @@ public static class FileOps
     static DateTime Cutoff(TimeSpan? minAge) => minAge is { } a ? DateTime.UtcNow - a : DateTime.MaxValue;
 
     /// <summary>
+    /// What a volume's Recycle Bin holds, read straight from <c>$Recycle.Bin</c>. Used when the shell
+    /// won't report it: <c>SHQueryRecycleBin</c> failing silently looks exactly like an empty bin, and
+    /// telling the user "nothing to clean" when there is something is worse than a slow answer.
+    /// Only the <c>$R</c> entries are payload; the <c>$I</c> files are metadata next to them.
+    /// Whatever cannot be read (another user's bin without admin) is skipped, so the result is a floor.
+    /// </summary>
+    public static (long Size, int Items) MeasureRecycleBin(string volumeRoot)
+    {
+        long size = 0;
+        int items = 0;
+        try
+        {
+            var bin = Path.Combine(volumeRoot, "$Recycle.Bin");
+            if (!Directory.Exists(bin)) return (0, 0);
+            var e = new FileSystemEnumerable<(string Name, long Len)>(bin,
+                (ref FileSystemEntry x) => (x.FileName.ToString(), x.Length), Deep())
+            {
+                ShouldIncludePredicate = (ref FileSystemEntry x) =>
+                    !x.IsDirectory && x.FileName.StartsWith("$R", StringComparison.OrdinalIgnoreCase),
+            };
+            foreach (var (_, len) in e)
+            {
+                size += len;
+                items++;
+            }
+        }
+        catch { /* a bin we cannot read reports what we did read */ }
+        return (size, items);
+    }
+
+    /// <summary>
     /// False when NTFS last-access updates are switched off, in which case a file's LastAccessTime is
     /// frozen and says nothing about whether the file is still being used. The registry value is
     /// <c>NtfsDisableLastAccessUpdate</c>: 0/1 = user managed (on/off), 2/3 = system managed (on/off),

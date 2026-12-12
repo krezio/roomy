@@ -78,13 +78,25 @@ internal static class Native
         return null;
     }
 
-    public static (long Size, long Items) QueryRecycleBin(string? root = null)
+    public static (long Size, long Items) QueryRecycleBin(string? root = null) =>
+        TryQueryRecycleBin(root, out var size, out var items) ? (size, items) : (0, 0);
+
+    /// <summary>
+    /// False when the shell refuses to report the bin, which is not the same as the bin being empty.
+    /// Callers that need to tell the two apart must check this instead of reading a zero as "nothing here".
+    /// </summary>
+    public static bool TryQueryRecycleBin(string? root, out long size, out long items)
     {
+        size = 0;
+        items = 0;
         try
         {
             var info = new SHQUERYRBINFO { cbSize = Marshal.SizeOf<SHQUERYRBINFO>() };
-            return SHQueryRecycleBin(root, ref info) == 0 ? (info.i64Size, info.i64NumItems) : (0, 0);
+            if (SHQueryRecycleBin(root, ref info) != 0) return false;
+            size = info.i64Size;
+            items = info.i64NumItems;
+            return true;
         }
-        catch { return (0, 0); }
+        catch { return false; }
     }
 }

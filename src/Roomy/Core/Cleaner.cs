@@ -42,10 +42,10 @@ public static class Cleaner
                     ct.ThrowIfCancellationRequested();
                     // One item per drive, so emptying the bin never reaches a drive the user didn't see.
                     var root = item.Paths.Count > 0 ? item.Paths[0] : null;
-                    var (before, _) = Native.QueryRecycleBin(root);
+                    long before = BinSize(root);
                     Native.SHEmptyRecycleBin(IntPtr.Zero, root,
                         Native.SHERB_NOCONFIRMATION | Native.SHERB_NOPROGRESSUI | Native.SHERB_NOSOUND);
-                    var (after, _) = Native.QueryRecycleBin(root);
+                    long after = BinSize(root);
                     long got = Math.Max(0, before - after);
                     freed += got;
                     skipped += Math.Max(0, item.Size - got);
@@ -99,4 +99,13 @@ public static class Cleaner
         progress?.Report((1, S.AllDone));
         return new CleanResult(freed, skipped, files, recycled);
     }
+
+    /// <summary>
+    /// Bytes in a bin: from the shell when it answers, from the file system when it doesn't. A failed
+    /// shell query must not read as "nothing freed" when the bin really was emptied.
+    /// </summary>
+    static long BinSize(string? root) =>
+        Native.TryQueryRecycleBin(root, out var size, out _) ? size
+        : root is null ? 0
+        : FileOps.MeasureRecycleBin(root).Size;
 }

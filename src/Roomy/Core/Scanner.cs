@@ -135,7 +135,10 @@ public static class Scanner
             try
             {
                 if (di.DriveType != DriveType.Fixed || !di.IsReady) continue;
-                var (size, count) = Native.QueryRecycleBin(di.Name);
+                // A shell that refuses to answer must not be mistaken for an empty bin.
+                var (size, count) = Native.TryQueryRecycleBin(di.Name, out var binSize, out var binItems)
+                    ? (binSize, (int)binItems)
+                    : FileOps.MeasureRecycleBin(di.Name);
                 if (size <= 0) continue;
                 cat.Items.Add(new CleanupItem
                 {
