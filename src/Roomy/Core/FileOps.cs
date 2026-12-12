@@ -77,6 +77,26 @@ public static class FileOps
 
     static DateTime Cutoff(TimeSpan? minAge) => minAge is { } a ? DateTime.UtcNow - a : DateTime.MaxValue;
 
+    /// <summary>
+    /// False when NTFS last-access updates are switched off, in which case a file's LastAccessTime is
+    /// frozen and says nothing about whether the file is still being used. The registry value is
+    /// <c>NtfsDisableLastAccessUpdate</c>: 0/1 = user managed (on/off), 2/3 = system managed (on/off),
+    /// so the low bit is the "disabled" flag. Unknown or unreadable counts as enabled, which keeps the
+    /// behaviour the scanner had before this check existed.
+    /// </summary>
+    public static bool LastAccessUpdatesEnabled { get; } = ReadLastAccessSetting();
+
+    static bool ReadLastAccessSetting()
+    {
+        try
+        {
+            using var k = Microsoft.Win32.Registry.LocalMachine.OpenSubKey(
+                @"SYSTEM\CurrentControlSet\Control\FileSystem");
+            return k?.GetValue("NtfsDisableLastAccessUpdate") is not int v || (v & 1) == 0;
+        }
+        catch { return true; }
+    }
+
     public static bool Exists(string p) => File.Exists(p) || Directory.Exists(p);
 
     public static (long Bytes, int Files) Measure(string path, TimeSpan? minAge, CancellationToken ct = default)

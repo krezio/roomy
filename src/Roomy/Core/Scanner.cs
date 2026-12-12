@@ -309,14 +309,17 @@ public static class Scanner
     {
         var cat = Catalog.Create("downloads");
         const long minSize = 250L * 1024 * 1024;
-        var cutoff = DateTime.Now.AddDays(-30);
+        // Reading a file is what "still in use" looks like, and reads only show up in LastAccessTime.
+        // With NTFS last-access updates off that date is frozen, so wait three times as long before
+        // calling a big download forgotten.
+        var cutoff = DateTime.Now.AddDays(FileOps.LastAccessUpdatesEnabled ? -30 : -90);
         foreach (var f in c.DownloadFiles)
         {
             try
             {
                 if (f.Length < minSize || InstallerExt.Contains(f.Extension)) continue;
                 var t = Touched(f);
-                if (f.LastAccessTime > t) t = f.LastAccessTime;
+                if (FileOps.LastAccessUpdatesEnabled && f.LastAccessTime > t) t = f.LastAccessTime;
                 if (t > cutoff) continue;
                 cat.Items.Add(new CleanupItem
                 {
