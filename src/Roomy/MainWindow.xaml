@@ -190,7 +190,8 @@
 
     <Grid x:Name="Root" Background="{StaticResource BgBrush}">
 
-        <Grid>
+        <!-- Disabled while a confirmation is up: the dialog owns the window until it is answered. -->
+        <Grid x:Name="MainContent">
             <Grid.RowDefinitions>
                 <RowDefinition Height="44" />
                 <RowDefinition Height="*" />
@@ -628,7 +629,7 @@
                     <TextBlock Text="{Binding ConfirmBody}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap"
                                Margin="0,10,0,22" LineHeight="21" />
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                        <Button Style="{StaticResource SecondaryButton}" Content="{x:Static loc:S.Cancel}" Command="{Binding ConfirmNoCommand}" IsCancel="True" Margin="0,0,10,0" />
+                        <Button x:Name="ConfirmNoButton" Style="{StaticResource SecondaryButton}" Content="{x:Static loc:S.Cancel}" Command="{Binding ConfirmNoCommand}" IsCancel="True" Margin="0,0,10,0" />
                         <Button Style="{StaticResource PrimaryButton}" Content="{Binding ConfirmYesText}" Command="{Binding ConfirmYesCommand}" Padding="20,12" />
                     </StackPanel>
                 </StackPanel>

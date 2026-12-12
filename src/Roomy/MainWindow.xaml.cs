@@ -33,9 +33,21 @@ public partial class MainWindow : Window
     void OnVmChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(MainVM.State)) ShowView(_vm.State, animate: true);
+        else if (e.PropertyName == nameof(MainVM.ConfirmVisible)) OnConfirmChanged();
         else if (e.PropertyName == nameof(MainVM.ToastVisible))
             ToastHost.BeginAnimation(OpacityProperty,
                 new DoubleAnimation(_vm.ToastVisible ? 1 : 0, TimeSpan.FromMilliseconds(220)));
+    }
+
+    /// <summary>
+    /// While a confirmation is up nothing behind it must be reachable: a Tab could land on "Clean up"
+    /// and start a second run whose own confirmation would replace the pending one, leaving the first
+    /// call waiting forever. Disabling the content makes the dialog the only thing that can be used.
+    /// </summary>
+    void OnConfirmChanged()
+    {
+        MainContent.IsEnabled = !_vm.ConfirmVisible;
+        if (_vm.ConfirmVisible) ConfirmNoButton.Focus();
     }
 
     FrameworkElement ViewFor(AppState s) => s switch
