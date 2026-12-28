@@ -2,6 +2,9 @@ using System.IO.Enumeration;
 
 namespace Roomy.Core;
 
+[Flags]
+public enum ScanIssue { None = 0, AccessDenied = 1, ReadError = 2 }
+
 public sealed class SpaceNode
 {
     public required string Name { get; set; }
@@ -9,6 +12,7 @@ public sealed class SpaceNode
     public SpaceNode? Parent { get; init; }
     public long FileBytes { get; set; }
     public int FileCount { get; set; }
+    public ScanIssue Issues { get; internal set; }
     public long Size { get; set; }
     public List<SpaceNode> Children { get; set; } = [];
 }
@@ -35,10 +39,20 @@ public sealed class SpaceScanner
     static readonly EnumerationOptions Flat = new()
     {
         RecurseSubdirectories = false,
-        IgnoreInaccessible = true,
+        IgnoreInaccessible = false,
         AttributesToSkip = FileAttributes.ReparsePoint,
         ReturnSpecialDirectories = false,
     };
+
+    readonly Func<string, IEnumerable<(string Name, bool Dir, long Len)>> _entries;
+
+    public SpaceScanner() : this(Enumerate) { }
+
+    internal SpaceScanner(Func<string, IEnumerable<(string Name, bool Dir, long Len)>> entries) => _entries = entries;
+
+    static IEnumerable<(string Name, bool Dir, long Len)> Enumerate(string path) =>
+        new FileSystemEnumerable<(string, bool, long)>(path,
+            (ref FileSystemEntry x) => (x.FileName.ToString(), x.IsDirectory, x.IsDirectory ? 0 : x.Length), Flat);
 
     public SpaceNode Scan(string root, CancellationToken ct = default)
     {
@@ -55,9 +69,7 @@ public sealed class SpaceScanner
         int fileCount = 0;
         try
         {
-            var e = new FileSystemEnumerable<(string Name, bool Dir, long Len)>(node.FullPath,
-                (ref FileSystemEntry x) => (x.FileName.ToString(), x.IsDirectory, x.IsDirectory ? 0 : x.Length), Flat);
-            foreach (var (name, dir, len) in e)
+            foreach (var (name, dir, len) in _entries(node.FullPath))
             {
                 if (dir)
                 {
@@ -73,7 +85,10 @@ public sealed class SpaceScanner
         }
         // A folder that can't be read is skipped. If it's the drive itself (unplugged, say), the scan has
         // failed, and the caller needs to know instead of showing an empty map.
-        catch (Exception ex) when (depth > 0 && ex is (UnauthorizedAccessException or IOException or System.Security.SecurityException)) { }
+        catch (Exception ex) when (depth > 0 && ex is (UnauthorizedAccessException or IOException or System.Security.SecurityException))
+        {
+            node.Issues = ex is IOException ? ScanIssue.ReadError : ScanIssue.AccessDenied;
+        }
 
         node.FileBytes = fileBytes;
         node.FileCount = fileCount;
@@ -87,7 +102,12 @@ public sealed class SpaceScanner
 
         dirs.Sort((a, b) => b.Size.CompareTo(a.Size));
         node.Children = dirs;
-        node.Size = fileBytes + dirs.Sum(d => d.Size);
+        node.Size = fileBytes;
+        foreach (var child in dirs)
+        {
+            node.Size = checked(node.Size + child.Size);
+            node.Issues |= child.Issues;
+        }
     }
 
     void Track(string path, long len)

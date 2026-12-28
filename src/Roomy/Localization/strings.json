@@ -1153,6 +1153,30 @@
       "pt-BR": "Iniciando…"
     },
     {
+      "key": "PartialAccess",
+      "en": "Partial (access denied)",
+      "ru": "Неполный итог (нет доступа)",
+      "zh-Hans": "统计不完整（访问被拒绝）",
+      "vi": "Chưa đầy đủ (bị từ chối truy cập)",
+      "pt-BR": "Parcial (acesso negado)"
+    },
+    {
+      "key": "PartialRead",
+      "en": "Partial (read error)",
+      "ru": "Неполный итог (ошибка чтения)",
+      "zh-Hans": "统计不完整（读取错误）",
+      "vi": "Chưa đầy đủ (lỗi đọc)",
+      "pt-BR": "Parcial (erro de leitura)"
+    },
+    {
+      "key": "PartialBoth",
+      "en": "Partial (access denied and read errors)",
+      "ru": "Неполный итог (нет доступа и ошибки чтения)",
+      "zh-Hans": "统计不完整（访问被拒绝和读取错误）",
+      "vi": "Chưa đầy đủ (bị từ chối truy cập và lỗi đọc)",
+      "pt-BR": "Parcial (acesso negado e erros de leitura)"
+    },
+    {
       "key": "CantMapDrive",
       "en": "Couldn't map that drive: ",
       "ru": "Не удалось построить карту диска: ",

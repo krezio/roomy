@@ -436,6 +436,15 @@
   <data name="Starting" xml:space="preserve">
     <value>Starting…</value>
   </data>
+  <data name="PartialAccess" xml:space="preserve">
+    <value>Partial (access denied)</value>
+  </data>
+  <data name="PartialRead" xml:space="preserve">
+    <value>Partial (read error)</value>
+  </data>
+  <data name="PartialBoth" xml:space="preserve">
+    <value>Partial (access denied and read errors)</value>
+  </data>
   <data name="CantMapDrive" xml:space="preserve">
     <value>Couldn't map that drive: </value>
   </data>

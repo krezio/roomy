@@ -436,6 +436,15 @@
   <data name="Starting" xml:space="preserve">
     <value>Iniciando…</value>
   </data>
+  <data name="PartialAccess" xml:space="preserve">
+    <value>Parcial (acesso negado)</value>
+  </data>
+  <data name="PartialRead" xml:space="preserve">
+    <value>Parcial (erro de leitura)</value>
+  </data>
+  <data name="PartialBoth" xml:space="preserve">
+    <value>Parcial (acesso negado e erros de leitura)</value>
+  </data>
   <data name="CantMapDrive" xml:space="preserve">
     <value>Não foi possível mapear essa unidade: </value>
   </data>

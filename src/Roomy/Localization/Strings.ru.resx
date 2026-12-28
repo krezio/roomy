@@ -436,6 +436,15 @@
   <data name="Starting" xml:space="preserve">
     <value>Запуск…</value>
   </data>
+  <data name="PartialAccess" xml:space="preserve">
+    <value>Неполный итог (нет доступа)</value>
+  </data>
+  <data name="PartialRead" xml:space="preserve">
+    <value>Неполный итог (ошибка чтения)</value>
+  </data>
+  <data name="PartialBoth" xml:space="preserve">
+    <value>Неполный итог (нет доступа и ошибки чтения)</value>
+  </data>
   <data name="CantMapDrive" xml:space="preserve">
     <value>Не удалось построить карту диска: </value>
   </data>

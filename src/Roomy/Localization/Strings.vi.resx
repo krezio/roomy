@@ -436,6 +436,15 @@
   <data name="Starting" xml:space="preserve">
     <value>Đang bắt đầu…</value>
   </data>
+  <data name="PartialAccess" xml:space="preserve">
+    <value>Chưa đầy đủ (bị từ chối truy cập)</value>
+  </data>
+  <data name="PartialRead" xml:space="preserve">
+    <value>Chưa đầy đủ (lỗi đọc)</value>
+  </data>
+  <data name="PartialBoth" xml:space="preserve">
+    <value>Chưa đầy đủ (bị từ chối truy cập và lỗi đọc)</value>
+  </data>
   <data name="CantMapDrive" xml:space="preserve">
     <value>Không thể lập bản đồ ổ đĩa: </value>
   </data>

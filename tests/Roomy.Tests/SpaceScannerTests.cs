@@ -49,6 +49,7 @@ public sealed class SpaceScannerTests : IDisposable
 
         var scan = new SpaceScanner().Scan(_root);
 
+        Assert.Equal(ScanIssue.None, scan.Issues);
         Assert.Equal(10 * MB + 512 * 1024, scan.Size);
         Assert.Equal(5 * MB, scan.Children.First(x => x.Name == "b").Size);
         // FileCount and FileBytes cover the folder's own files, not the subtree.
@@ -69,6 +70,7 @@ public sealed class SpaceScannerTests : IDisposable
         var scan = new SpaceScanner().Scan(Path.Combine(_root, "scan"));
 
         Assert.Equal(1 * MB, scan.Size);
+        Assert.Equal(ScanIssue.None, scan.Issues);
         Assert.DoesNotContain(scan.Children, x => x.Name == "linked");
     }
 
@@ -96,6 +98,47 @@ public sealed class SpaceScannerTests : IDisposable
         using (var f = File.Create(Path.Combine(root, "medium60.bin"))) f.SetLength(60 * MB);
         scanner.Scan(root);
         Assert.DoesNotContain(scanner.BigFiles, b => b.FullPath.EndsWith("medium60.bin"));
+    }
+
+    [Fact]
+    public void PartialTotalsKeepReadableBytesAndOnlyFlagAffectedBranches()
+    {
+        IEnumerable<(string, bool, long)> Entries(string path)
+        {
+            switch (Path.GetFileName(path))
+            {
+                case "root":
+                    yield return ("a", true, 0);
+                    yield return ("b", true, 0);
+                    yield return ("ok", true, 0);
+                    break;
+                case "a":
+                    yield return ("blocked", true, 0);
+                    break;
+                case "blocked":
+                    throw new UnauthorizedAccessException();
+                case "b":
+                    yield return ("first", false, 12);
+                    throw new IOException();
+                case "ok":
+                    yield return ("second", false, 34);
+                    break;
+            }
+        }
+
+        var scan = new SpaceScanner(Entries).Scan("root");
+        Assert.Equal(46, scan.Size);
+        Assert.Equal(ScanIssue.AccessDenied | ScanIssue.ReadError, scan.Issues);
+        Assert.Equal(ScanIssue.AccessDenied, scan.Children.Single(c => c.Name == "a").Issues);
+        Assert.Equal(ScanIssue.ReadError, scan.Children.Single(c => c.Name == "b").Issues);
+        Assert.Equal(ScanIssue.None, scan.Children.Single(c => c.Name == "ok").Issues);
+    }
+
+    [Fact]
+    public void DeniedRootFailsInsteadOfGivingAPartialMap()
+    {
+        var scanner = new SpaceScanner(_ => throw new UnauthorizedAccessException());
+        Assert.Throws<UnauthorizedAccessException>(() => scanner.Scan("root"));
     }
 
     [Fact]

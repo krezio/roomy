@@ -436,6 +436,15 @@
   <data name="Starting" xml:space="preserve">
     <value>正在启动…</value>
   </data>
+  <data name="PartialAccess" xml:space="preserve">
+    <value>统计不完整（访问被拒绝）</value>
+  </data>
+  <data name="PartialRead" xml:space="preserve">
+    <value>统计不完整（读取错误）</value>
+  </data>
+  <data name="PartialBoth" xml:space="preserve">
+    <value>统计不完整（访问被拒绝和读取错误）</value>
+  </data>
   <data name="CantMapDrive" xml:space="preserve">
     <value>无法绘制该磁盘的空间地图：</value>
   </data>

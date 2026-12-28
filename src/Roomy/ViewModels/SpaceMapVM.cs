@@ -217,7 +217,14 @@ public sealed class SpaceMapVM : ObservableObject
             Crumbs.Add(new CrumbVM(target.Name, i == 0, new RelayCommand(() => Navigate(target))));
         }
 
-        CurrentSizeText = Format.Bytes(node.Size);
+        var reason = node.Issues switch
+        {
+            ScanIssue.None => "",
+            ScanIssue.AccessDenied => S.PartialAccess,
+            ScanIssue.ReadError => S.PartialRead,
+            _ => S.PartialBoth,
+        };
+        CurrentSizeText = Format.Bytes(node.Size) + (reason.Length == 0 ? "" : Environment.NewLine + reason);
         Raise(nameof(CanGoUp));
     }
 }

@@ -439,6 +439,15 @@ public static class S
     /// <summary>Starting…</summary>
     public static string Starting => Loc.Get("Starting");
 
+    /// <summary>Partial (access denied)</summary>
+    public static string PartialAccess => Loc.Get("PartialAccess");
+
+    /// <summary>Partial (read error)</summary>
+    public static string PartialRead => Loc.Get("PartialRead");
+
+    /// <summary>Partial (access denied and read errors)</summary>
+    public static string PartialBoth => Loc.Get("PartialBoth");
+
     /// <summary>Couldn't map that drive: </summary>
     public static string CantMapDrive => Loc.Get("CantMapDrive");
 
