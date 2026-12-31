@@ -319,6 +319,7 @@ public sealed class MainVM : ObservableObject
         _busy = true;
         try
         {
+            RefreshDrives(); // so "before" is the free space right now, not when Roomy was opened
             var drive = SystemDrive;
             BeforeFraction = drive?.UsedFraction ?? 0;
             BeforeBrush = drive?.BarBrush;

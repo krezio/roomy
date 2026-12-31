@@ -2,8 +2,10 @@
 
 ## Unreleased
 
-- **Fixed: the Space map came up empty for a drive you'd just unplugged.** It now says it couldn't map that drive, keeps the map you had, and takes the drive off the list.
+- **Fixed: the Space map came up empty for a drive you'd just unplugged.** It now says it couldn't map that drive, keeps the map you had, and takes the drive off the list, also when it's unplugged halfway through.
 - **Fixed: cloud-only files counted as if they were on your PC.** OneDrive files you haven't downloaded take up no space, but the Space map showed them at full size, and in a synced Downloads folder they could be suggested for cleaning, which would have deleted them from the cloud. Roomy now leaves them out.
+- **Fixed: Rescan called files you'd just deleted "locked system files".** The Space map was still using the free space from when Roomy opened. The home screen and the before/after numbers are now up to date too, even if Roomy has been in the tray for days.
+- **Space map says when a total is incomplete.** If some folders can't be read, it now says so and why, instead of showing a number that's too low.
 
 ## 0.1.9
 

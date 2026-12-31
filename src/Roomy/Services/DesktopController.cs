@@ -103,6 +103,8 @@ public sealed class DesktopController : IDisposable
     public void Open()
     {
         if (_disposed) return;
+        // Back from the tray, maybe days later: show the free space as it is now.
+        if (!_window.IsVisible) _vm.RefreshDrives();
         _window.Show();
         if (_window.WindowState == WindowState.Minimized) _window.WindowState = WindowState.Normal;
         _window.Activate();

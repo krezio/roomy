@@ -150,6 +150,10 @@ public sealed class SpaceMapVM : ObservableObject
                 try { root = await Task.Run(() => scanner.Scan(drive.Root)); }
                 finally { timer.Stop(); }
                 big = scanner.BigFiles;
+                // Free space may have changed since the last look. An old figure would show files deleted
+                // in Explorer as "locked system files".
+                _main.RefreshDrives();
+                if (!Drives.Contains(drive)) throw new DriveNotFoundException();
             }
 
             root.Name = drive.Title;
