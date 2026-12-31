@@ -157,6 +157,30 @@ public sealed class SpaceScannerTests : IDisposable
     }
 
     [Fact]
+    public void CloudOnlyFilesTakeNoSpace()
+    {
+        FolderWithFile(Path.Combine(_root, "local"), 60 * MB);
+        FolderWithFile(Path.Combine(_root, "cloud"), 80 * MB);
+        File.SetAttributes(Path.Combine(_root, "cloud", "data.bin"), FileAttributes.Offline);
+
+        var scanner = new SpaceScanner();
+        var scan = scanner.Scan(_root);
+
+        Assert.Equal(60 * MB, scan.Size);
+        Assert.Equal(Path.Combine(_root, "local", "data.bin"), Assert.Single(scanner.BigFiles).FullPath);
+    }
+
+    [Fact]
+    public void CloudOnlyDownloadsAreNeverSuggested()
+    {
+        FolderWithFile(Path.Combine(_root, "local"), 1 * MB);
+        FolderWithFile(Path.Combine(_root, "cloud"), 1 * MB);
+        File.SetAttributes(Path.Combine(_root, "cloud", "data.bin"), FileAttributes.Offline);
+
+        Assert.Equal(Path.Combine(_root, "local", "data.bin"), Assert.Single(ScanContext.LoadDownloads(_root)).FullName);
+    }
+
+    [Fact]
     public void MissingDriveFailsInsteadOfGivingAnEmptyMap()
     {
         var gone = Path.Combine(_root, "unplugged");

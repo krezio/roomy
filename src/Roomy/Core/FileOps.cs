@@ -7,6 +7,13 @@ public static class FileOps
 {
     public readonly record struct DeleteResult(long Freed, int Files, int Failed);
 
+    /// <summary>
+    /// Files that live in the cloud (OneDrive and the like) and are only downloaded when opened. They show
+    /// their full size but take up no space here, and deleting one deletes it from the cloud too.
+    /// .NET has no names for the two "recall" flags: RECALL_ON_OPEN and RECALL_ON_DATA_ACCESS.
+    /// </summary>
+    internal const FileAttributes CloudOnly = FileAttributes.Offline | (FileAttributes)0x40000 | (FileAttributes)0x400000;
+
     static EnumerationOptions Deep() => new()
     {
         RecurseSubdirectories = true,

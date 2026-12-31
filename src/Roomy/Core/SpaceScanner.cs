@@ -52,7 +52,7 @@ public sealed class SpaceScanner
 
     static IEnumerable<(string Name, bool Dir, long Len)> Enumerate(string path) =>
         new FileSystemEnumerable<(string, bool, long)>(path,
-            (ref FileSystemEntry x) => (x.FileName.ToString(), x.IsDirectory, x.IsDirectory ? 0 : x.Length), Flat);
+            (ref FileSystemEntry x) => (x.FileName.ToString(), x.IsDirectory, x.IsDirectory || (x.Attributes & FileOps.CloudOnly) != 0 ? 0 : x.Length), Flat);
 
     public SpaceNode Scan(string root, CancellationToken ct = default)
     {

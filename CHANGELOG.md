@@ -3,6 +3,7 @@
 ## Unreleased
 
 - **Fixed: the Space map came up empty for a drive you'd just unplugged.** It now says it couldn't map that drive, keeps the map you had, and takes the drive off the list.
+- **Fixed: cloud-only files counted as if they were on your PC.** OneDrive files you haven't downloaded take up no space, but the Space map showed them at full size, and in a synced Downloads folder they could be suggested for cleaning, which would have deleted them from the cloud. Roomy now leaves them out.
 
 ## 0.1.9
 

@@ -8,20 +8,20 @@ public sealed class ScanContext
     public bool IsAdmin { get; init; }
     public CancellationToken Token { get; init; }
 
-    readonly Lazy<List<FileInfo>> _downloads = new(LoadDownloads);
+    readonly Lazy<List<FileInfo>> _downloads = new(() => LoadDownloads(Env.Downloads));
     public List<FileInfo> DownloadFiles => _downloads.Value;
 
-    static List<FileInfo> LoadDownloads()
+    internal static List<FileInfo> LoadDownloads(string folder)
     {
         try
         {
-            var d = new DirectoryInfo(Env.Downloads);
+            var d = new DirectoryInfo(folder);
             if (!d.Exists) return [];
             return d.EnumerateFiles("*", new EnumerationOptions
             {
                 RecurseSubdirectories = true,
                 IgnoreInaccessible = true,
-                AttributesToSkip = FileAttributes.ReparsePoint | FileAttributes.System,
+                AttributesToSkip = FileAttributes.ReparsePoint | FileAttributes.System | FileOps.CloudOnly,
             }).ToList();
         }
         catch { return []; }
