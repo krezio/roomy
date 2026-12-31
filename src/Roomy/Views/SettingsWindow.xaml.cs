@@ -51,8 +51,11 @@ public partial class SettingsWindow : Window
     {
         try
         {
+            var before = _startup;
             _startup = _desktop.IsDemo ? new(false, true) : await StartupRegistration.ReadAsync();
-            StartupCheck.IsChecked = _startup.Enabled;
+            // This runs every time the window gets focus. Only follow a change made in Windows, so
+            // switching to another app doesn't undo a tick that hasn't been saved yet.
+            if (_startup != before) StartupCheck.IsChecked = _startup.Enabled;
             StartupCheck.IsEnabled = !_startup.Blocked && !_desktop.IsDemo;
             StartupMessage.Text = _startup.Message ?? "";
             StartupMessage.Visibility = string.IsNullOrEmpty(_startup.Message) ? Visibility.Collapsed : Visibility.Visible;
